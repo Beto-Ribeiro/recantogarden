@@ -1,6 +1,5 @@
 import { ImageAccordion } from "@/components/bencho/ImageAccordion";
 import { NextDotFillButton } from "@/components/microkit/NextDotFillButton";
-import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function OrnamentalAccordionSection() {
@@ -9,35 +8,30 @@ export function OrnamentalAccordionSection() {
       aria-labelledby="heading-ornamentais"
       className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24"
     >
-      <Reveal className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-xl">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted">
-              Coleção ornamental
-            </p>
-            <DemoBadge label="Fotos demonstrativas" />
+      <div className="border-t border-line pt-10 sm:pt-12">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+              <span className="text-accent">03</span>
+              <span className="text-muted">Coleção</span>
+            </div>
+            <h2
+              id="heading-ornamentais"
+              className="mt-2 font-display text-3xl font-medium leading-[1.04] tracking-[-0.025em] text-ink sm:text-5xl"
+            >
+              Espécies & texturas.
+            </h2>
           </div>
-          <h2
-            id="heading-ornamentais"
-            className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl"
-          >
-            Texturas e verdes para interiores e varandas
-          </h2>
-          <p className="mt-2 text-sm text-muted sm:text-base">
-            Passe o cursor ou toque em uma faixa para revelar cada espécie.
-          </p>
-        </div>
 
-        <NextDotFillButton href="/projetos">
-          Ver referências de jardim
-        </NextDotFillButton>
-      </Reveal>
+          <NextDotFillButton href="/projetos">Projetos</NextDotFillButton>
+        </Reveal>
 
-      <Reveal direction="scale" className="mt-7 flex justify-center">
-        <div className="w-full max-w-4xl">
-          <ImageAccordion width="100%" height={340} />
-        </div>
-      </Reveal>
+        <Reveal direction="scale" className="mt-8">
+          <div className="w-full">
+            <ImageAccordion width="100%" height={380} />
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

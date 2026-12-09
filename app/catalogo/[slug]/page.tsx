@@ -5,7 +5,6 @@ import { CareInfo } from "@/components/catalog/CareInfo";
 import { Model3D } from "@/components/catalog/Model3D";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ArrowButton } from "@/components/ui/ArrowButton";
-import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Icon } from "@/components/ui/Icon";
 import { categoryMap } from "@/data/categories";
 import { getProductBySlug, products } from "@/data/products";
@@ -48,7 +47,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const category = categoryMap.get(product.category);
 
   return (
-    <article className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12 lg:px-8">
+    <article className="mx-auto max-w-6xl px-4 pt-5 pb-10 sm:px-6 lg:px-8 lg:pt-28 lg:pb-14">
       <nav aria-label="Caminho de navegação" className="mb-5 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -89,13 +88,10 @@ export default async function ProductDetailPage({ params }: Props) {
 
         <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-widest text-green">
-                {category?.label ?? product.category}
-              </span>
-              <DemoBadge label="Item demonstrativo" />
-            </div>
-            <h1 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-green">
+              {category?.label ?? product.category}
+            </span>
+            <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.025em] text-ink sm:text-5xl">
               {product.name}
             </h1>
             <p className="mt-3 text-base leading-relaxed text-muted">
@@ -104,15 +100,11 @@ export default async function ProductDetailPage({ params }: Props) {
           </div>
 
           <div className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Disponibilidade e valores
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              Disponibilidade
             </p>
-            <p className="mt-1 font-serif text-lg font-semibold text-ink">
+            <p className="mt-1 font-display text-lg font-medium tracking-[-0.015em] text-ink">
               {product.availabilityLabel}
-            </p>
-            <p className="mt-1 text-sm text-muted">
-              Nossa equipe confirma tamanho das mudas, montagem em vaso e
-              entrega pelo WhatsApp.
             </p>
 
             <div className="mt-4 flex flex-wrap gap-3">
@@ -126,7 +118,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <span>Consultar no WhatsApp</span>
               </a>
               <ArrowButton href="/contato" variant="outline">
-                Pedir orçamento
+                Orçamento
               </ArrowButton>
             </div>
           </div>

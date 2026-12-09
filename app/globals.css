@@ -1,42 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f1e8;
-  --surface: #fffcf6;
-  --surface-2: #ede5d6;
-  --ink: #1f2a22;
-  --ink-rgb: 31, 42, 34;
-  --muted: #4e564c;
-  --line: #dcd1bf;
-  --green: #385843;
-  --sage: #61806a;
-  --accent: #a2441e;
-  --accent-ink: #fffcf6;
-  --shadow-rgb: 27, 36, 29;
-  --scrim: rgba(18, 25, 20, 0.56);
-  --nav-bg: rgba(255, 252, 246, 0.9);
-  --shadow-float: 0 12px 32px -10px rgba(27, 36, 29, 0.2), 0 2px 10px -2px rgba(27, 36, 29, 0.08);
+  --bg: #f5f4f0;
+  --surface: #fbfaf7;
+  --surface-2: #ebe9e1;
+  --ink: #111311;
+  --ink-rgb: 17, 19, 17;
+  --muted: #60635c;
+  --line: #dfddd5;
+  --green: #243a2c;
+  --sage: #5c7362;
+  --accent: #9b4a2b;
+  --accent-ink: #faf9f6;
+  --hero-bg: #070807;
+  --shadow-rgb: 12, 16, 13;
+  --scrim: rgba(7, 8, 7, 0.62);
+  --nav-bg: rgba(251, 250, 247, 0.88);
+  --shadow-float: 0 16px 40px -14px rgba(12, 16, 13, 0.24), 0 2px 10px -2px rgba(12, 16, 13, 0.08);
   --radius-chip: 9999px;
   --radius-card: 22px;
-  --radius-float: 30px;
+  --radius-float: 32px;
 }
 
 [data-theme="dark"] {
-  --bg: #131915;
-  --surface: #1b231e;
-  --surface-2: #242e28;
-  --ink: #ece6da;
-  --ink-rgb: 236, 230, 218;
-  --muted: #b0b5ac;
-  --line: #2f3a33;
-  --green: #9db8a2;
-  --sage: #708f77;
-  --accent: #e28e64;
-  --accent-ink: #18130f;
+  --bg: #0c0e0c;
+  --surface: #141714;
+  --surface-2: #1d211d;
+  --ink: #f2f0ea;
+  --ink-rgb: 242, 240, 234;
+  --muted: #9a9e95;
+  --line: #252a25;
+  --green: #9ab59f;
+  --sage: #6c8772;
+  --accent: #d9825c;
+  --accent-ink: #14110e;
+  --hero-bg: #070807;
   --shadow-rgb: 0, 0, 0;
-  --scrim: rgba(11, 16, 13, 0.66);
-  --nav-bg: rgba(27, 35, 30, 0.9);
-  --shadow-float: 0 14px 34px -10px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.34);
+  --scrim: rgba(7, 8, 7, 0.72);
+  --nav-bg: rgba(20, 23, 20, 0.9);
+  --shadow-float: 0 18px 42px -12px rgba(0, 0, 0, 0.62), 0 2px 10px -2px rgba(0, 0, 0, 0.36);
 }
 
 @theme inline {
@@ -50,8 +52,10 @@
   --color-sage: var(--sage);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-vollkorn), Georgia, serif;
+  --font-display: var(--font-clash), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-clash), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @view-transition {
@@ -244,6 +248,11 @@ html.js .rg-mask-reveal.is-visible {
 [data-theme="dark"] .rg-studio-stage {
   background:
     radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--surface-2) 78%, var(--sage) 22%) 0%, var(--surface) 72%, #0e1410 100%);
+}
+
+.rg-studio-stage-dark {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(62, 82, 68, 0.28) 0%, #141714 68%, #0c0e0c 100%);
 }
 
 /* Scrollbar discreta */

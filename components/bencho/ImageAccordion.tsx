@@ -130,29 +130,29 @@ const stillness = () =>
    to travel. Point this at yours. */
 const SHOTS: { name: string; src: string; alt: string }[] = [
   {
-    name: "aglaonema",
-    src: "/images/products/aglaonema.jpg",
-    alt: "Aglaonema ornamental em vaso branco",
+    name: "monstera",
+    src: "/images/products/monstera-escultural.jpg",
+    alt: "Monstera Deliciosa escultural em vaso artesanal",
   },
   {
-    name: "areca",
-    src: "/images/products/areca.jpg",
-    alt: "Palmeira-areca de folhagem cheia",
+    name: "barro",
+    src: "/images/products/vaso-barro.jpg",
+    alt: "Vasos artesanais de barro natural",
   },
   {
-    name: "pachira",
-    src: "/images/products/pachira.jpg",
-    alt: "Pachira com folhas palmadas",
+    name: "anturio",
+    src: "/images/products/anturio.jpg",
+    alt: "Antúrio vermelho ornamental",
   },
   {
-    name: "palmeira-leque",
-    src: "/images/products/palmeira-leque.jpg",
-    alt: "Palmeira-leque em vaso",
+    name: "jardim",
+    src: "/images/projects/jardim-arquitetonico.jpg",
+    alt: "Paisagismo residencial em pedra e palmeiras",
   },
   {
-    name: "primavera",
-    src: "/images/products/primavera-detalhe.jpg",
-    alt: "Flores de primavera em ramo verde",
+    name: "ceramica",
+    src: "/images/products/vaso-ceramica.jpg",
+    alt: "Suculenta em vaso de cerâmica texturizada",
   },
 ];
 
@@ -241,7 +241,7 @@ const H = 300;
 
    So this list is the block's own, and it is the one place to
    change what is in the strip or how many. */
-const KEEP = ["aglaonema", "areca", "pachira", "palmeira-leque", "primavera"];
+const KEEP = ["monstera", "barro", "anturio", "jardim", "ceramica"];
 const PICS = KEEP.map((name) => SHOTS.find((s) => s.name === name)!);
 
 /* ── the corner, and it FOLLOWS THE GAP ────────────────────

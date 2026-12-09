@@ -182,12 +182,11 @@ export function CatalogBrowser({
 
         {filtered.length === 0 ? (
           <div className="rounded-[var(--radius-card)] border border-line bg-surface p-8 text-center">
-            <p className="font-serif text-xl font-semibold text-ink">
+            <p className="font-display text-xl font-medium tracking-[-0.015em] text-ink">
               Nenhum item encontrado
             </p>
             <p className="mt-2 text-sm text-muted">
-              Tente outro termo ou limpe os filtros para ver todo o catálogo
-              demonstrativo.
+              Tente outro termo ou limpe os filtros para ver todo o catálogo.
             </p>
             <button
               type="button"

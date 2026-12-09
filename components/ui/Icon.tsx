@@ -10,6 +10,8 @@ export type IconName =
   | "moon"
   | "search"
   | "arrow"
+  | "arrowUpRight"
+  | "arrowDown"
   | "cube"
   | "whatsapp"
   | "mapPin"
@@ -102,6 +104,20 @@ export function Icon({ name, size = 20, className, ...props }: IconProps) {
         <svg {...shared}>
           <path d="M5 12h14" />
           <path d="m13 6 6 6-6 6" />
+        </svg>
+      );
+    case "arrowUpRight":
+      return (
+        <svg {...shared}>
+          <path d="M7 17 17 7" />
+          <path d="M9 7h8v8" />
+        </svg>
+      );
+    case "arrowDown":
+      return (
+        <svg {...shared}>
+          <path d="M12 5v14" />
+          <path d="m6 13 6 6 6-6" />
         </svg>
       );
     case "cube":

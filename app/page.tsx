@@ -1,3 +1,4 @@
+import { AtelierSpaceSection } from "@/components/home/AtelierSpaceSection";
 import { BrandStorySection } from "@/components/home/BrandStorySection";
 import { FeaturedCarouselSection } from "@/components/home/FeaturedCarouselSection";
 import { Hero } from "@/components/home/Hero";
@@ -10,9 +11,10 @@ export default function HomePage() {
     <>
       <Hero />
       <FeaturedCarouselSection />
-      <BrandStorySection />
-      <Showcase3DSection />
+      <AtelierSpaceSection />
       <OrnamentalAccordionSection />
+      <Showcase3DSection />
+      <BrandStorySection />
       <VisitMapSection />
     </>
   );

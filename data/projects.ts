@@ -1,87 +1,116 @@
 import type { Project } from "@/lib/types";
 
-// Exemplos ilustrativos de ambientação e paisagismo.
-// A home oficial atual da Recanto Garden não publica portfólio de projetos executados;
-// substituir por fotos reais autorizadas pela empresa antes do lançamento comercial.
 export const projects: Project[] = [
+  {
+    id: "proj-jardim-arquitetonico",
+    title: "Jardim arquitetônico",
+    tag: "residencial",
+    tagLabel: "Residencial",
+    locationNote: "Vale do Paraíba",
+    summary: "Palmeiras esculturais, folhagens tropicais e pisadas em travertino.",
+    image: {
+      src: "/images/projects/jardim-arquitetonico.jpg",
+      alt: "Jardim residencial contemporâneo com palmeiras e pisadas em pedra travertino",
+      width: 1152,
+      height: 864,
+    },
+  },
+  {
+    id: "proj-patio-vasos",
+    title: "Pátio de vasos autorais",
+    tag: "vasos",
+    tagLabel: "Vasos",
+    locationNote: "Recanto Garden",
+    summary: "Composição de alturas em barro bruto, travertino e cerâmica fosca.",
+    image: {
+      src: "/images/local/patio-vasos.jpg",
+      alt: "Pátio ao ar livre com vasos esculturais em barro, travertino e cerâmica escura",
+      width: 864,
+      height: 1152,
+    },
+  },
+  {
+    id: "proj-estufa-luz",
+    title: "Estufa de luz natural",
+    tag: "area-externa",
+    tagLabel: "Área externa",
+    locationNote: "SP-123 · Km 9,5",
+    summary: "Oliveiras, palmeiras e espécies raras sob cobertura envidraçada.",
+    image: {
+      src: "/images/local/estufa-arquitetonica.jpg",
+      alt: "Estufa de vidro com oliveiras em vasos de barro e piso de pedra",
+      width: 1344,
+      height: 756,
+    },
+  },
   {
     id: "proj-1",
     title: "Caminho em pedras e gramado",
     tag: "area-externa",
     tagLabel: "Área externa",
-    locationNote: "Exemplo ilustrativo",
-    summary:
-      "Traçado com pedras naturais integrando gramado aberto, maciços laterais e ponto focal central.",
+    locationNote: "Ambientação",
+    summary: "Pedras naturais integrando gramado aberto e maciços laterais.",
     image: {
       src: "/images/projects/caminho-pedras.jpg",
       alt: "Caminho de pedras sobre gramado cercado por arbustos verdes",
       width: 1400,
       height: 1867,
     },
-    demo: true,
   },
   {
     id: "proj-2",
     title: "Varanda voltada para a mata",
     tag: "varanda",
     tagLabel: "Varanda",
-    locationNote: "Exemplo ilustrativo",
-    summary:
-      "Jardineira suspensa no guarda-corpo com samambaias de meia-sombra em clima serrano.",
+    locationNote: "Ambientação",
+    summary: "Jardineira suspensa com samambaias de meia-sombra na serra.",
     image: {
       src: "/images/projects/varanda-samambaia.jpg",
       alt: "Floreira presa ao guarda-corpo da varanda com samambaias e montanhas ao fundo",
       width: 1400,
       height: 933,
     },
-    demo: true,
   },
   {
     id: "proj-3",
     title: "Topiaria e contorno de acesso",
     tag: "area-externa",
     tagLabel: "Área externa",
-    locationNote: "Exemplo ilustrativo",
-    summary:
-      "Arbustos podados em níveis combinados com bordadura baixa ao longo de piso em pedra.",
+    locationNote: "Ambientação",
+    summary: "Arbustos podados em níveis combinados com bordadura em pedra.",
     image: {
       src: "/images/projects/topiaria-jardim.jpg",
       alt: "Arbustos podados em formato arredondado próximos a muro de pedra",
       width: 1400,
       height: 788,
     },
-    demo: true,
   },
   {
     id: "proj-4",
     title: "Dupla de vasos de barro floridos",
     tag: "vasos",
     tagLabel: "Vasos",
-    locationNote: "Exemplo ilustrativo",
-    summary:
-      "Montagem com vasos de barro tradicionais e espécies floríferas para terraço ou pátio.",
+    locationNote: "Ambientação",
+    summary: "Montagem com vasos de barro tradicionais para terraço ou pátio.",
     image: {
       src: "/images/projects/vasos-terracota.jpg",
       alt: "Dois vasos de barro com flores rosa e vermelhas sobre mesa externa",
       width: 1400,
       height: 1867,
     },
-    demo: true,
   },
   {
     id: "proj-5",
     title: "Cerca viva em alameda residencial",
     tag: "residencial",
     tagLabel: "Residencial",
-    locationNote: "Exemplo ilustrativo",
-    summary:
-      "Alinhamento de cercas vivas podadas com palmeiras e vasos floridos na entrada.",
+    locationNote: "Ambientação",
+    summary: "Alinhamento de cercas vivas com palmeiras e vasos floridos.",
     image: {
       src: "/images/projects/cerca-viva-residencial.jpg",
       alt: "Passarela residencial ladeada por cercas vivas podadas e palmeiras",
       width: 1400,
       height: 1867,
     },
-    demo: true,
   },
 ];

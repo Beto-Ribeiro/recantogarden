@@ -15,37 +15,49 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const figtree = localFont({
-  src: [
-    { path: "./fonts/figtree-latin.woff2", weight: "300 900", style: "normal" },
-    {
-      path: "./fonts/figtree-latin-ext.woff2",
-      weight: "300 900",
-      style: "normal",
-    },
-  ],
-  variable: "--font-figtree",
+const clashDisplay = localFont({
+  src: "./fonts/clash-display-variable.woff2",
+  weight: "200 700",
+  style: "normal",
+  variable: "--font-clash",
   display: "swap",
 });
 
-const vollkorn = localFont({
+const inter = localFont({
   src: [
-    { path: "./fonts/vollkorn-latin.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/inter-latin.woff2", weight: "300 700", style: "normal" },
     {
-      path: "./fonts/vollkorn-latin-ext.woff2",
-      weight: "400 900",
+      path: "./fonts/inter-latin-ext.woff2",
+      weight: "300 700",
       style: "normal",
     },
   ],
-  variable: "--font-vollkorn",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: [
+    {
+      path: "./fonts/jetbrains-mono-latin.woff2",
+      weight: "400 600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/jetbrains-mono-latin-ext.woff2",
+      weight: "400 600",
+      style: "normal",
+    },
+  ],
+  variable: "--font-jbmono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F1E8" },
-    { media: "(prefers-color-scheme: dark)", color: "#131915" },
+    { media: "(prefers-color-scheme: light)", color: "#F5F4F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0E0C" },
   ],
 };
 
@@ -116,7 +128,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${figtree.variable} ${vollkorn.variable} h-full`}
+      className={`${clashDisplay.variable} ${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <head>
         <ThemeScript />

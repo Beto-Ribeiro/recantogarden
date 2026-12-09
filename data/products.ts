@@ -1,15 +1,168 @@
 import type { Product } from "@/lib/types";
 
-// Dados demonstrativos centralizados para o MVP.
-// Substituir nomes, descrições, fotos e disponibilidade pelo estoque real da Recanto Garden.
 export const products: Product[] = [
+  {
+    id: "prod-oliveira",
+    slug: "oliveira-vaso-barro",
+    name: "Oliveira em vaso de barro",
+    category: "arvores",
+    shortDescription:
+      "Exemplar escultural de copa prateada em terracota artesanal para áreas ensolaradas.",
+    image: {
+      src: "/images/products/oliveira-vaso.jpg",
+      alt: "Oliveira escultural de tronco marcante em vaso de barro artesanal",
+      width: 864,
+      height: 1152,
+    },
+    gallery: [
+      {
+        src: "/images/products/oliveira-vaso.jpg",
+        alt: "Oliveira escultural de tronco marcante em vaso de barro artesanal",
+        width: 864,
+        height: 1152,
+      },
+    ],
+    availabilityLabel: "Consulte disponibilidade",
+    careInfo: {
+      luz: "Sol pleno (mínimo 6 horas/dia)",
+      rega: "Moderada, solo bem drenado",
+      porte: "1,4 a 2,6 m em vaso",
+      ambiente: "Pátio aberto, varanda ensolarada ou jardim",
+    },
+    careInfoNote: "Exemplares selecionados · consulte porte na loja",
+    featured: true,
+  },
+  {
+    id: "prod-ficus-lyrata",
+    slug: "ficus-lyrata-escultural",
+    name: "Ficus Lyrata",
+    category: "plantas-ornamentais",
+    shortDescription:
+      "Folhas amplas em verde profundo montadas em cilindro fosco de calcário.",
+    image: {
+      src: "/images/products/ficus-lyrata.jpg",
+      alt: "Ficus Lyrata alto em vaso cilíndrico claro de pedra natural",
+      width: 864,
+      height: 1152,
+    },
+    gallery: [
+      {
+        src: "/images/products/ficus-lyrata.jpg",
+        alt: "Ficus Lyrata alto em vaso cilíndrico claro de pedra natural",
+        width: 864,
+        height: 1152,
+      },
+    ],
+    availabilityLabel: "Consulte disponibilidade",
+    careInfo: {
+      luz: "Luz natural abundante sem sol forte direto",
+      rega: "Quando a superfície secar",
+      porte: "1,5 a 2,4 m em vaso",
+      ambiente: "Salas amplas e galerias iluminadas",
+    },
+    careInfoNote: "Montagem sob medida disponível no ateliê",
+    featured: true,
+  },
+  {
+    id: "prod-orquidea-branca",
+    slug: "orquidea-phalaenopsis-branca",
+    name: "Orquídea Phalaenopsis",
+    category: "flores",
+    shortDescription:
+      "Arranjo em cascata sobre musgo vivo e bacia de travertino natural.",
+    image: {
+      src: "/images/products/orquidea-branca.jpg",
+      alt: "Arranjo de orquídeas brancas em bacia esculpida de travertino",
+      width: 864,
+      height: 1152,
+    },
+    gallery: [
+      {
+        src: "/images/products/orquidea-branca.jpg",
+        alt: "Arranjo de orquídeas brancas em bacia esculpida de travertino",
+        width: 864,
+        height: 1152,
+      },
+    ],
+    availabilityLabel: "Consulte disponibilidade",
+    careInfo: {
+      luz: "Claridade indireta",
+      rega: "1 a 2 vezes por semana sem encharcar",
+      porte: "55 a 85 cm com bacia",
+      ambiente: "Interior iluminado",
+    },
+    careInfoNote: "Composição autoral montada na hora",
+    featured: true,
+  },
+  {
+    id: "prod-strelitzia",
+    slug: "strelitzia-nicolai",
+    name: "Strelitzia Nicolai",
+    category: "palmeiras",
+    shortDescription:
+      "Porte arquitetônico de leque tropical em vaso escuro de basalto.",
+    image: {
+      src: "/images/products/strelitzia-nicolai.jpg",
+      alt: "Strelitzia Nicolai com folhas em leque em vaso escuro texturizado",
+      width: 864,
+      height: 1152,
+    },
+    gallery: [
+      {
+        src: "/images/products/strelitzia-nicolai.jpg",
+        alt: "Strelitzia Nicolai com folhas em leque em vaso escuro texturizado",
+        width: 864,
+        height: 1152,
+      },
+    ],
+    availabilityLabel: "Consulte disponibilidade",
+    careInfo: {
+      luz: "Sol pleno ou meia-sombra muito clara",
+      rega: "Regular, substrato leve e drenado",
+      porte: "1,6 a 2,8 m em vaso",
+      ambiente: "Varandas, pátios e salas amplas",
+    },
+    careInfoNote: "Orientação de cultivo confirmada pela equipe",
+    featured: true,
+  },
+  {
+    id: "prod-monstera",
+    slug: "monstera-deliciosa-escultural",
+    name: "Monstera Deliciosa",
+    category: "plantas-ornamentais",
+    shortDescription:
+      "Folhagem vazada de presença orgânica em vaso artesanal de grés.",
+    image: {
+      src: "/images/products/monstera-escultural.jpg",
+      alt: "Monstera Deliciosa em vaso artesanal sobre piso de madeira",
+      width: 864,
+      height: 1152,
+    },
+    gallery: [
+      {
+        src: "/images/products/monstera-escultural.jpg",
+        alt: "Monstera Deliciosa em vaso artesanal sobre piso de madeira",
+        width: 864,
+        height: 1152,
+      },
+    ],
+    availabilityLabel: "Consulte disponibilidade",
+    careInfo: {
+      luz: "Luz indireta filtrada",
+      rega: "1 a 2 vezes por semana",
+      porte: "90 cm a 1,5 m em vaso",
+      ambiente: "Interno claro ou varanda protegida",
+    },
+    careInfoNote: "Orientação geral de cultivo",
+    featured: true,
+  },
   {
     id: "prod-anturio",
     slug: "anturio-vermelho",
     name: "Antúrio vermelho",
     category: "flores",
     shortDescription:
-      "Folhagem brilhante com brácteas vermelhas duráveis, ideal para locais bem iluminados sem sol direto forte.",
+      "Folhagem brilhante com brácteas vermelhas duráveis para meia-sombra.",
     image: {
       src: "/images/products/anturio.jpg",
       alt: "Brácteas vermelhas de antúrio com gotas de água",
@@ -33,13 +186,12 @@ export const products: Product[] = [
     availabilityLabel: "Consulte disponibilidade",
     careInfo: {
       luz: "Meia-sombra ou luz difusa",
-      rega: "2 a 3 vezes por semana, mantendo o substrato leve",
+      rega: "2 a 3 vezes por semana, substrato leve",
       porte: "40 a 70 cm em vaso",
       ambiente: "Interno claro ou varanda protegida",
     },
-    careInfoNote: "Orientação geral de cultivo · confirmar porte disponível na loja",
+    careInfoNote: "Orientação geral de cultivo",
     featured: true,
-    demo: true,
   },
   {
     id: "prod-geranio-vaso",
@@ -47,7 +199,7 @@ export const products: Product[] = [
     name: "Gerânio em vaso taça de barro",
     category: "flores",
     shortDescription:
-      "Composição clássica em vaso taça de barro com pedrisco de acabamento, pronta para entradas e varandas ensolaradas.",
+      "Composição clássica em vaso taça de barro para varandas ensolaradas.",
     image: {
       src: "/images/products/geranio-vaso.jpg",
       alt: "Gerânio cultivado em vaso taça de barro sobre fundo claro",
@@ -75,14 +227,13 @@ export const products: Product[] = [
       porte: "45 a 75 cm com vaso",
       ambiente: "Varanda clara, jardim ou terraço",
     },
-    careInfoNote: "Orientação geral de cultivo · montagem personalizada disponível na loja",
+    careInfoNote: "Montagem personalizada disponível na loja",
     model3d: {
       src: "/models/potted_plant_01.glb",
       poster: "/posters/potted_plant_01.webp",
       alt: "Modelo 3D ilustrativo de planta em vaso taça de barro",
     },
     featured: true,
-    demo: true,
   },
   {
     id: "prod-pachira",
@@ -90,7 +241,7 @@ export const products: Product[] = [
     name: "Pachira (Monguba)",
     category: "arvores",
     shortDescription:
-      "Árvore de folhas palmadas muito cultivada com tronco trançado em vasos internos ou no jardim.",
+      "Árvore de folhas palmadas e tronco trançado para salas ou jardins.",
     image: {
       src: "/images/products/pachira.jpg",
       alt: "Pachira cultivada em vaso preto dentro de ambiente claro",
@@ -112,9 +263,8 @@ export const products: Product[] = [
       porte: "1,2 a 2,5 m em vaso; maior no solo",
       ambiente: "Sala iluminada ou área externa",
     },
-    careInfoNote: "Orientação geral de cultivo · confirmar altura das mudas",
-    featured: true,
-    demo: true,
+    careInfoNote: "Orientação geral de cultivo",
+    featured: false,
   },
   {
     id: "prod-frutifera-citrica",
@@ -122,7 +272,7 @@ export const products: Product[] = [
     name: "Frutífera cítrica em vaso",
     category: "arvores",
     shortDescription:
-      "Mudas frutíferas adaptadas para quintal ou vasos grandes em varandas com boa incidência de sol.",
+      "Mudas cítricas adaptadas para quintal ou vasos amplos ao sol.",
     image: {
       src: "/images/products/frutifera-citrica.jpg",
       alt: "Árvore cítrica carregada de frutos amarelos em floreira",
@@ -144,9 +294,8 @@ export const products: Product[] = [
       porte: "1,5 a 2,5 m em vaso amplo",
       ambiente: "Quintal ou terraço aberto",
     },
-    careInfoNote: "Orientação geral de cultivo · consultar variedades cítricas",
+    careInfoNote: "Consultar variedades cítricas disponíveis",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-singonio-vaso",
@@ -154,7 +303,7 @@ export const products: Product[] = [
     name: "Singônio em vaso bojudo",
     category: "plantas-ornamentais",
     shortDescription:
-      "Folhas em formato de seta com nervuras claras em vaso bojudo de barro, ideal para salas e varandas à meia-sombra.",
+      "Folhagem de nervuras claras em vaso bojudo de barro para meia-sombra.",
     image: {
       src: "/images/products/singonio-vaso.jpg",
       alt: "Singônio verde rajado em vaso bojudo de barro",
@@ -176,14 +325,13 @@ export const products: Product[] = [
       porte: "35 a 65 cm em vaso",
       ambiente: "Interno iluminado ou varanda coberta",
     },
-    careInfoNote: "Orientação geral de cultivo · confirmar estoque na loja",
+    careInfoNote: "Orientação geral de cultivo",
     model3d: {
       src: "/models/potted_plant_02.glb",
       poster: "/posters/potted_plant_02.webp",
       alt: "Modelo 3D ilustrativo de singônio em vaso de barro",
     },
     featured: true,
-    demo: true,
   },
   {
     id: "prod-aglaonema",
@@ -191,7 +339,7 @@ export const products: Product[] = [
     name: "Aglaonema manchada",
     category: "plantas-ornamentais",
     shortDescription:
-      "Folhagem resistente e versátil para salas, escritórios e áreas internas com luz indireta.",
+      "Folhagem resistente para salas e interiores com luz indireta.",
     image: {
       src: "/images/products/aglaonema.jpg",
       alt: "Folhagem ornamental verde e creme em vaso cerâmico branco",
@@ -214,8 +362,7 @@ export const products: Product[] = [
       ambiente: "Interno",
     },
     careInfoNote: "Orientação geral de cultivo",
-    featured: true,
-    demo: true,
+    featured: false,
   },
   {
     id: "prod-palmeira-leque",
@@ -223,7 +370,7 @@ export const products: Product[] = [
     name: "Palmeira-leque",
     category: "palmeiras",
     shortDescription:
-      "Palmeira de folhas abertas em leque que valoriza entradas, varandas cobertas e vasos de destaque.",
+      "Folhas abertas em leque para entradas, varandas e vasos de destaque.",
     image: {
       src: "/images/products/palmeira-leque.jpg",
       alt: "Folha aberta em leque de palmeira jovem em vaso",
@@ -247,7 +394,6 @@ export const products: Product[] = [
     },
     careInfoNote: "Orientação geral de cultivo",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-areca",
@@ -255,7 +401,7 @@ export const products: Product[] = [
     name: "Palmeira-areca",
     category: "palmeiras",
     shortDescription:
-      "Touceira leve e volumosa, muito usada para criar privacidade natural em muros e áreas externas.",
+      "Touceira leve e volumosa para privacidade natural em áreas externas.",
     image: {
       src: "/images/products/areca.jpg",
       alt: "Palmeira-areca de múltiplos caules e folhagem cheia",
@@ -279,7 +425,6 @@ export const products: Product[] = [
     },
     careInfoNote: "Orientação geral de cultivo",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-trombeteira",
@@ -287,7 +432,7 @@ export const products: Product[] = [
     name: "Trombeteira-amarela",
     category: "arbustos",
     shortDescription:
-      "Arbusto vigoroso com flores pendentes amarelas, indicado apenas para jardins externos amplos.",
+      "Arbusto vigoroso de flores pendentes indicado para jardins externos.",
     image: {
       src: "/images/products/trombeteira.jpg",
       alt: "Arbusto com flores pendentes amarelas em forma de trombeta",
@@ -309,9 +454,8 @@ export const products: Product[] = [
       porte: "2 a 3,5 m",
       ambiente: "Externo (manter fora do alcance de pets)",
     },
-    careInfoNote: "Orientação geral de cultivo · espécie ornamental tóxica se ingerida",
+    careInfoNote: "Espécie ornamental tóxica se ingerida",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-tuia-dourada",
@@ -319,7 +463,7 @@ export const products: Product[] = [
     name: "Tuia-dourada",
     category: "arbustos",
     shortDescription:
-      "Conífera ornamental de copa cônica e tom verde-amarelado, ótima para entradas e canteiros ao sol.",
+      "Conífera de copa cônica e tom dourado para entradas e canteiros.",
     image: {
       src: "/images/products/tuia-dourada.jpg",
       alt: "Tuia cônica de folhagem verde-amarelada em canteiro lateral",
@@ -343,7 +487,6 @@ export const products: Product[] = [
     },
     careInfoNote: "Orientação geral de cultivo",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-vaso-barro",
@@ -351,7 +494,7 @@ export const products: Product[] = [
     name: "Vaso de barro tradicional",
     category: "vasos",
     shortDescription:
-      "Cerâmica porosa que ajuda na aeração das raízes. Disponível em vários tamanhos para montagem na hora.",
+      "Cerâmica porosa para aeração das raízes, com montagem na hora.",
     image: {
       src: "/images/products/vaso-barro.jpg",
       alt: "Vasos de barro empilhados sob iluminação lateral",
@@ -368,7 +511,6 @@ export const products: Product[] = [
     ],
     availabilityLabel: "Consulte disponibilidade",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-haworthia-vaso",
@@ -376,7 +518,7 @@ export const products: Product[] = [
     name: "Haworthia em vaso cerâmico",
     category: "vasos",
     shortDescription:
-      "Suculenta rajada compacta já montada em vaso claro com pedriscos naturais para mesas, estantes e aparadores.",
+      "Suculenta compacta em vaso cerâmico claro com pedriscos naturais.",
     image: {
       src: "/images/products/haworthia-vaso.jpg",
       alt: "Suculenta Haworthia em vaso de cerâmica branco com pedriscos",
@@ -404,14 +546,13 @@ export const products: Product[] = [
       porte: "15 a 25 cm com vaso",
       ambiente: "Interno bem iluminado",
     },
-    careInfoNote: "Orientação geral de cultivo · montagem pronta para presente",
+    careInfoNote: "Montagem pronta para presente",
     model3d: {
       src: "/models/potted_plant_04.glb",
       poster: "/posters/potted_plant_04.webp",
       alt: "Modelo 3D ilustrativo de suculenta Haworthia em vaso claro",
     },
     featured: true,
-    demo: true,
   },
   {
     id: "prod-substrato",
@@ -419,7 +560,7 @@ export const products: Product[] = [
     name: "Substrato leve para plantio",
     category: "insumos",
     shortDescription:
-      "Mistura aerada com perlita e matéria orgânica para transplantar folhagens e vasos ornamentais.",
+      "Mistura aerada com perlita e matéria orgânica para transplantio.",
     image: {
       src: "/images/products/substrato.jpg",
       alt: "Substrato escuro com perlita branca e pá de jardinagem",
@@ -436,7 +577,6 @@ export const products: Product[] = [
     ],
     availabilityLabel: "Consulte disponibilidade",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-cobertura-solo",
@@ -444,7 +584,7 @@ export const products: Product[] = [
     name: "Seixos e cobertura de solo",
     category: "insumos",
     shortDescription:
-      "Acabamento mineral e vegetal para conter umidade, evitar ervas daninhas e dar limpeza aos canteiros.",
+      "Acabamento mineral e vegetal para retenção de umidade em canteiros.",
     image: {
       src: "/images/products/cobertura-solo.jpg",
       alt: "Seixos arredondados e cobertura orgânica ao redor de troncos",
@@ -461,7 +601,6 @@ export const products: Product[] = [
     ],
     availabilityLabel: "Consulte disponibilidade",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-ferramentas-poda",
@@ -469,7 +608,7 @@ export const products: Product[] = [
     name: "Kit de poda e plantio",
     category: "jardinagem",
     shortDescription:
-      "Tesouras de poda, pazinha estreita e luvas para manutenção rotineira de vasos e canteiros.",
+      "Tesouras de poda, pazinha e luvas para cuidado de vasos e jardins.",
     image: {
       src: "/images/products/ferramentas-poda.jpg",
       alt: "Duas tesouras de poda, pá de mão e luvas verdes sobre mesa",
@@ -486,7 +625,6 @@ export const products: Product[] = [
     ],
     availabilityLabel: "Consulte disponibilidade",
     featured: false,
-    demo: true,
   },
   {
     id: "prod-regador",
@@ -494,7 +632,7 @@ export const products: Product[] = [
     name: "Regador metálico com crivo",
     category: "jardinagem",
     shortDescription:
-      "Bico alongado com crivo removível para rega suave em mudas recém-plantadas e floreiras.",
+      "Bico alongado com crivo removível para rega suave em mudas.",
     image: {
       src: "/images/products/regador.jpg",
       alt: "Regador metálico verde pendurado sob árvore em área externa",
@@ -511,7 +649,6 @@ export const products: Product[] = [
     ],
     availabilityLabel: "Consulte disponibilidade",
     featured: false,
-    demo: true,
   },
 ];
 

@@ -50,7 +50,7 @@ export interface Product {
   careInfoNote?: string;
   model3d?: Model3DAsset;
   featured: boolean;
-  demo: true;
+  demo?: boolean;
 }
 
 export type ProjectTag = "residencial" | "varanda" | "vasos" | "area-externa";
@@ -63,7 +63,7 @@ export interface Project {
   locationNote: string;
   summary: string;
   image: ProductImage;
-  demo: true;
+  demo?: boolean;
 }
 
 export interface ImageCredit {

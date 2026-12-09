@@ -29,10 +29,10 @@ const STEP_Z = 70;
 
 type Card = { id: string; title: string; src: string };
 const CARDS: Card[] = [
-  { id: "estufa", title: "Estufa de flores", src: "/images/hero/estufa-suspensa.jpg" },
-  { id: "anturio", title: "Antúrio vermelho", src: "/images/products/anturio.jpg" },
-  { id: "barro", title: "Vasos de barro", src: "/images/products/vaso-barro.jpg" },
-  { id: "areca", title: "Palmeira-areca", src: "/images/products/areca.jpg" },
+  { id: "estufa", title: "Estufa principal", src: "/images/local/estufa-arquitetonica.jpg" },
+  { id: "patio", title: "Pátio de vasos", src: "/images/local/patio-vasos.jpg" },
+  { id: "atelie", title: "Ateliê de montagem", src: "/images/local/atelie-montagem.jpg" },
+  { id: "alameda", title: "Alameda verde", src: "/images/local/alameda-verde.jpg" },
 ];
 
 const slot = (k: number) =>

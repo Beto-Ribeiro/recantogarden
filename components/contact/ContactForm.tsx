@@ -11,7 +11,7 @@ interface FormErrors {
 }
 
 const INTERESTS = [
-  "Consultar disponibilidade de planta ou vaso",
+  "Disponibilidade de planta ou vaso",
   "Montagem de vasos na hora",
   "Arranjo ou flores para evento",
   "Entrega na região",
@@ -35,14 +35,14 @@ export function ContactForm() {
     const nextErrors: FormErrors = {};
 
     if (name.trim().length < 2) {
-      nextErrors.name = "Informe seu nome para o atendimento.";
+      nextErrors.name = "Informe seu nome.";
     }
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 8) {
-      nextErrors.phone = "Digite um telefone ou WhatsApp válido com DDD.";
+      nextErrors.phone = "Digite um telefone ou WhatsApp válido.";
     }
     if (message.trim().length < 8) {
-      nextErrors.message = "Descreva brevemente o que você procura.";
+      nextErrors.message = "Descreva brevemente o que procura.";
     }
 
     setErrors(nextErrors);
@@ -68,13 +68,9 @@ export function ContactForm() {
 
   return (
     <div className="rounded-[var(--radius-float)] border border-line bg-surface p-5 sm:p-7">
-      <h2 className="font-serif text-2xl font-semibold text-ink">
-        Montar pedido de orçamento
+      <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-ink">
+        Orçamento rápido
       </h2>
-      <p className="mt-1.5 text-sm text-muted">
-        Preencha os campos abaixo para gerar sua mensagem e continuar direto no
-        WhatsApp da loja.
-      </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
         <div>
@@ -82,7 +78,7 @@ export function ContactForm() {
             htmlFor="contact-name"
             className="mb-1.5 block text-sm font-medium text-ink"
           >
-            Seu nome *
+            Nome *
           </label>
           <input
             ref={nameRef}
@@ -93,8 +89,8 @@ export function ContactForm() {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "err-name" : undefined}
-            placeholder="Ex.: Maria Clara"
-            className="min-h-[44px] w-full rounded-[var(--radius-chip)] border border-line bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-muted/75"
+            placeholder="Maria Clara"
+            className="min-h-[44px] w-full rounded-2xl border border-line bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-muted/75"
           />
           {errors.name ? (
             <p id="err-name" className="mt-1 text-xs font-medium text-accent">
@@ -108,7 +104,7 @@ export function ContactForm() {
             htmlFor="contact-phone"
             className="mb-1.5 block text-sm font-medium text-ink"
           >
-            Telefone ou WhatsApp *
+            WhatsApp *
           </label>
           <input
             ref={phoneRef}
@@ -120,7 +116,7 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "err-phone" : undefined}
             placeholder="(12) 99999-9999"
-            className="min-h-[44px] w-full rounded-[var(--radius-chip)] border border-line bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-muted/75"
+            className="min-h-[44px] w-full rounded-2xl border border-line bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-muted/75"
           />
           {errors.phone ? (
             <p id="err-phone" className="mt-1 text-xs font-medium text-accent">
@@ -140,7 +136,7 @@ export function ContactForm() {
             id="contact-interest"
             value={interest}
             onChange={(e) => setInterest(e.target.value)}
-            className="min-h-[44px] w-full rounded-[var(--radius-chip)] border border-line bg-bg px-3.5 py-2 text-sm text-ink"
+            className="min-h-[44px] w-full rounded-2xl border border-line bg-bg px-3.5 py-2 text-sm text-ink"
           >
             {INTERESTS.map((opt) => (
               <option key={opt} value={opt}>
@@ -155,7 +151,7 @@ export function ContactForm() {
             htmlFor="contact-message"
             className="mb-1.5 block text-sm font-medium text-ink"
           >
-            O que você procura? *
+            Mensagem *
           </label>
           <textarea
             ref={msgRef}
@@ -165,8 +161,8 @@ export function ContactForm() {
             onChange={(e) => setMessage(e.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "err-message" : undefined}
-            placeholder="Conte quais plantas, vasos ou cidade para entrega..."
-            className="w-full rounded-[var(--radius-chip)] border border-line bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/75"
+            placeholder="Plantas, vasos ou cidade para entrega..."
+            className="w-full rounded-2xl border border-line bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/75"
           />
           {errors.message ? (
             <p
@@ -180,7 +176,7 @@ export function ContactForm() {
 
         <button
           type="submit"
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-92 sm:w-auto cursor-pointer"
+          className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-green px-6 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-92 sm:w-auto"
         >
           <span>Preparar mensagem</span>
           <Icon name="arrow" size={16} />
@@ -193,10 +189,7 @@ export function ContactForm() {
           className="mt-5 rounded-[var(--radius-card)] border border-green/40 bg-bg p-4"
         >
           <p className="text-sm font-semibold text-ink">
-            Este formulário demonstrativo não envia dados por servidor.
-          </p>
-          <p className="mt-1 text-sm text-muted">
-            Continue pelo WhatsApp da loja com o seu resumo já preenchido:
+            Resumo pronto para enviar no WhatsApp:
           </p>
           <a
             href={waLink(readyMessage)}
@@ -205,7 +198,7 @@ export function ContactForm() {
             className="mt-3 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-92"
           >
             <Icon name="whatsapp" size={17} />
-            <span>Enviar no WhatsApp agora</span>
+            <span>Enviar no WhatsApp</span>
           </a>
         </div>
       ) : null}

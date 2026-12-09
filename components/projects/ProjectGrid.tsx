@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Chip } from "@/components/ui/Chip";
-import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Project, ProjectTag } from "@/lib/types";
 
@@ -70,23 +69,15 @@ export function ProjectGrid({ projects }: ProjectGridProps) {
                     sizes="(max-width: 767px) 94vw, (max-width: 1023px) 46vw, 42vw"
                     className="rg-card-media object-cover"
                   />
-                  <div className="absolute top-3 left-3">
-                    <DemoBadge label={project.locationNote} />
-                  </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-green">
-                      {project.tagLabel}
-                    </p>
-                    <h2 className="mt-1 font-serif text-xl font-semibold text-ink">
-                      {project.title}
-                    </h2>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      {project.summary}
-                    </p>
-                  </div>
+                <div className="p-4 sm:p-5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-green">
+                    {project.tagLabel}
+                  </p>
+                  <h2 className="mt-1 font-display text-xl font-medium tracking-[-0.015em] text-ink">
+                    {project.title}
+                  </h2>
                 </div>
               </article>
             </Reveal>

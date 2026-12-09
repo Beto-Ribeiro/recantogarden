@@ -159,11 +159,11 @@ const rate = (speed: number) => 1.6 - (speed / 100) * 1.2;
 /* SHOTS was Bencho's own pictures, which is not licensed
    to travel. Point this at yours. */
 const SHOTS: { name: string; src: string }[] = [
-  { name: "anturio", src: "/images/products/anturio.jpg" },
-  { name: "pachira", src: "/images/products/pachira.jpg" },
-  { name: "aglaonema", src: "/images/products/aglaonema.jpg" },
-  { name: "areca", src: "/images/products/areca.jpg" },
-  { name: "barro", src: "/images/products/vaso-barro.jpg" },
+  { name: "oliveira", src: "/images/products/oliveira-vaso.jpg" },
+  { name: "ficus", src: "/images/products/ficus-lyrata.jpg" },
+  { name: "orquidea-branca", src: "/images/products/orquidea-branca.jpg" },
+  { name: "strelitzia", src: "/images/products/strelitzia-nicolai.jpg" },
+  { name: "monstera", src: "/images/products/monstera-escultural.jpg" },
 ];
 
 /* ══ Carousel ═════════════════════════════════════════════
@@ -330,7 +330,7 @@ const N = SHOTS.length;
    and "the card it opens on" is a decision, not an accident
    of the alphabet. Falls back to the middle of the ring if
    the name is not there, which is where it used to open. */
-const FRONT = "aglaonema";
+const FRONT = "orquidea-branca";
 const OPENS_ON = (() => {
   const i = SHOTS.findIndex((s) => s.name === FRONT);
   return i < 0 ? Math.floor((N - 1) / 2) : i;

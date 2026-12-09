@@ -20,17 +20,17 @@ export function CareInfo({ careInfo, note }: CareInfoProps) {
     >
       <h2
         id="heading-cuidados"
-        className="font-serif text-lg font-semibold text-ink"
+        className="font-display text-lg font-medium tracking-[-0.015em] text-ink"
       >
-        Cuidados indicativos
+        Cuidados
       </h2>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">
         {rows.map((row) => (
           <div
             key={row.label}
-            className="rounded-[var(--radius-chip)] bg-bg/70 p-3"
+            className="rounded-2xl bg-bg/70 p-3.5"
           >
-            <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
               {row.label}
             </dt>
             <dd className="mt-1 text-sm font-medium text-ink">{row.value}</dd>

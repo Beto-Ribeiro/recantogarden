@@ -173,7 +173,7 @@ export function Loader() {
         <circle cx="46" cy="46" r="5.5" fill="var(--green)" />
         <circle cx="46" cy="46" r="2.2" fill="#F2C572" />
       </svg>
-      <span className="font-serif text-sm tracking-wide text-muted">
+      <span className="font-display text-sm font-medium tracking-[-0.01em] text-muted">
         Recanto Garden
       </span>
     </div>

@@ -7,7 +7,8 @@ interface WhiteContactOrbitButtonProps {
   external?: boolean;
   onClick?: () => void;
   children: ReactNode;
-  variant?: "light" | "accent" | "dark";
+  variant?: "light" | "accent" | "dark" | "alabaster";
+  iconName?: "arrow" | "arrowUpRight";
   className?: string;
   type?: "button" | "submit";
 }
@@ -18,6 +19,7 @@ export function WhiteContactOrbitButton({
   onClick,
   children,
   variant = "light",
+  iconName = "arrow",
   className = "",
   type = "button",
 }: WhiteContactOrbitButtonProps) {
@@ -26,21 +28,32 @@ export function WhiteContactOrbitButton({
       ? "bg-accent text-accent-ink border border-accent/20"
       : variant === "dark"
         ? "bg-ink text-bg border border-ink/20"
-        : "bg-surface text-ink border border-line shadow-sm";
+        : variant === "alabaster"
+          ? "bg-[#F3F2EE] text-[#0A0B0A] border border-white/15 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)]"
+          : "bg-surface text-ink border border-line shadow-sm";
 
   const bubbleBg =
     variant === "accent"
       ? "bg-accent-ink"
       : variant === "dark"
         ? "bg-accent"
-        : "bg-green";
+        : variant === "alabaster"
+          ? "bg-[#141714]"
+          : "bg-green";
 
   const arrowHoverText =
     variant === "accent"
       ? "group-hover:text-accent group-focus-visible:text-accent"
-      : "group-hover:text-accent-ink group-focus-visible:text-accent-ink";
+      : variant === "alabaster"
+        ? "group-hover:text-[#F3F2EE] group-focus-visible:text-[#F3F2EE]"
+        : "group-hover:text-accent-ink group-focus-visible:text-accent-ink";
 
   const classes = `group relative inline-flex min-h-[50px] cursor-pointer appearance-none items-center justify-center overflow-hidden rounded-full py-2 pr-14 pl-6 text-sm font-medium leading-none tracking-tight transition-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base ${palette} ${className}`;
+
+  const iconHoverMotion =
+    iconName === "arrowUpRight"
+      ? "group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
+      : "group-hover:-rotate-45 group-focus-visible:-rotate-45";
 
   const inner = (
     <>
@@ -55,9 +68,9 @@ export function WhiteContactOrbitButton({
           className={`absolute inset-0 origin-center scale-0 rounded-[inherit] transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-100 group-focus-visible:scale-100 motion-reduce:transition-none ${bubbleBg}`}
         />
         <Icon
-          name="arrow"
-          size={18}
-          className="relative z-10 transition-transform duration-[500ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-45 group-focus-visible:-rotate-45 motion-reduce:transition-none"
+          name={iconName}
+          size={17}
+          className={`relative z-10 transition-transform duration-[500ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${iconHoverMotion}`}
         />
       </span>
     </>

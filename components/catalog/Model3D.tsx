@@ -83,9 +83,9 @@ export function Model3D({ model, productName }: Model3DProps) {
           <Icon name="cube" size={18} className="text-green" />
           <h2
             id="heading-3d"
-            className="font-serif text-lg font-semibold text-ink"
+            className="font-display text-lg font-medium tracking-[-0.015em] text-ink"
           >
-            Visualização 3D em vaso
+            Visualização 3D
           </h2>
         </div>
 
@@ -144,6 +144,7 @@ export function Model3D({ model, productName }: Model3DProps) {
               src={model.poster}
               alt={model.alt}
               fill
+              unoptimized
               sizes="(max-width: 1023px) 92vw, 44vw"
               className="object-contain p-4"
             />
@@ -164,12 +165,8 @@ export function Model3D({ model, productName }: Model3DProps) {
           {error}
         </p>
       ) : (
-        <p className="mt-3 text-xs leading-relaxed text-muted">
-          {active
-            ? "Arraste para girar e use pinça ou rolagem para aproximar. "
-            : ""}
-          Representação ilustrativa de um vaso único: aparência, escala e cores
-          reais podem variar.
+        <p className="mt-3 text-xs text-muted">
+          {active ? "Arraste para girar o vaso." : "Proporção referencial em vaso único."}
         </p>
       )}
     </section>

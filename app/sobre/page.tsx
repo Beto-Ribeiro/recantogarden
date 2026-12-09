@@ -13,72 +13,99 @@ export const metadata: Metadata = {
   },
 };
 
+const VENUE_PHOTOS = [
+  {
+    src: "/images/local/estufa-arquitetonica.jpg",
+    alt: "Estufa arquitetônica banhada pela luz natural da manhã",
+    span: "col-span-12 aspect-[16/9]",
+    sizes: "(max-width: 1023px) 94vw, 48vw",
+  },
+  {
+    src: "/images/local/patio-vasos.jpg",
+    alt: "Pátio de vasos autorais em barro, travertino e cerâmica",
+    span: "col-span-6 aspect-[3/4]",
+    sizes: "(max-width: 1023px) 46vw, 24vw",
+  },
+  {
+    src: "/images/local/alameda-verde.jpg",
+    alt: "Alameda coberta por pergolado com folhagens tropicais",
+    span: "col-span-6 aspect-[3/4]",
+    sizes: "(max-width: 1023px) 46vw, 24vw",
+  },
+  {
+    src: "/images/local/atelie-montagem.jpg",
+    alt: "Bancada de montagem artesanal de arranjos e orquídeas",
+    span: "col-span-12 aspect-[16/10]",
+    sizes: "(max-width: 1023px) 94vw, 48vw",
+  },
+];
+
 export default function SobrePage() {
   const { confirmed } = company;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8">
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-        <div className="space-y-4 lg:col-span-6">
-          <p className="text-xs font-semibold uppercase tracking-widest text-green">
-            Quem somos
-          </p>
-          <h1 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
-            {confirmed.tagline}
-          </h1>
-          <p className="text-base leading-relaxed text-muted">
-            {confirmed.aboutShort}
-          </p>
-          <p className="text-base leading-relaxed text-muted">
-            {confirmed.mission}
+    <section className="mx-auto max-w-6xl px-4 pt-5 pb-10 sm:px-6 lg:px-8 lg:pt-28 lg:pb-14">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="space-y-6 lg:sticky lg:top-28 lg:col-span-5">
+          <div>
+            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+              <span className="text-accent">03</span>
+              <span className="text-muted">O viveiro</span>
+            </div>
+            <h1 className="mt-2 font-display text-3xl font-medium leading-[1.04] tracking-[-0.025em] text-ink sm:text-5xl">
+              {`${confirmed.tagline}.`}
+            </h1>
+          </div>
+
+          <p className="text-sm leading-relaxed text-muted sm:text-base">
+            Mais de 5.000 m² às margens da SP-123 dedicados a espécies
+            ornamentais, vasos autorais e montagem na hora.
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
-            <ArrowButton href="/catalogo">Explorar catálogo</ArrowButton>
+          <div className="flex flex-wrap gap-3">
+            <ArrowButton href="/catalogo">Catálogo</ArrowButton>
             <ArrowButton href="/contato" variant="outline">
               Como chegar
             </ArrowButton>
           </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-2">
+            {confirmed.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-[var(--radius-card)] border border-line bg-surface p-4"
+              >
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                  {item.label}
+                </p>
+                <p className="mt-1.5 font-display text-xl font-medium tracking-[-0.02em] text-ink">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <Reveal className="lg:col-span-6">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-float)] border border-line bg-surface-2">
-            <Image
-              src="/images/hero/estufa-suspensa.jpg"
-              alt="Vasos floridos suspensos no interior de uma estufa iluminada"
-              fill
-              preload
-              loading="eager"
-              sizes="(max-width: 1023px) 94vw, 48vw"
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
-      </div>
-
-      <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {confirmed.highlights.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5"
-          >
-            <p className="text-xs font-medium text-muted">{item.label}</p>
-            <p className="mt-1 font-serif text-xl font-semibold text-ink sm:text-2xl">
-              {item.value}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10 rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-7">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          Seções presentes na loja física
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          No espaço presencial da {confirmed.address.landmark}, você também
-          encontra atendimento para varejo e atacado em:{" "}
-          {confirmed.siteCategoriesReference.join(", ")}.
-        </p>
+        <div className="grid grid-cols-12 gap-3 sm:gap-4 lg:col-span-7">
+          {VENUE_PHOTOS.map((photo, idx) => (
+            <Reveal
+              key={photo.src}
+              direction="scale"
+              delay={idx * 60}
+              className={`relative overflow-hidden rounded-[22px] border border-line bg-surface-2 sm:rounded-[28px] ${photo.span}`}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                preload={idx === 0}
+                loading={idx === 0 ? "eager" : "lazy"}
+                sizes={photo.sizes}
+                className="object-cover"
+              />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

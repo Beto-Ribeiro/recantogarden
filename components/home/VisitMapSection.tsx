@@ -18,37 +18,35 @@ export function VisitMapSection() {
       <Reveal className="overflow-hidden rounded-[var(--radius-float)] border border-line bg-surface">
         <div className="grid lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5 lg:p-10">
-            <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-widest text-green">
-                Como chegar
-              </p>
-              <h2
-                id="heading-mapa"
-                className="font-serif text-3xl font-semibold text-ink"
-              >
-                Visite o viveiro na SP-123
-              </h2>
-              <p className="text-sm leading-relaxed text-muted">
-                Espaço aberto todos os dias na estrada para Campos do Jordão,
-                com estacionamento próprio e equipe para orientar sua escolha.
-              </p>
+            <div className="space-y-4">
+              <div>
+                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em]">
+                  <span className="text-accent">06</span>
+                  <span className="text-muted">Visita</span>
+                </div>
+                <h2
+                  id="heading-mapa"
+                  className="mt-2 font-display text-3xl font-medium leading-[1.04] tracking-[-0.025em] text-ink sm:text-4xl"
+                >
+                  Visite o viveiro.
+                </h2>
+              </div>
 
               <div className="space-y-2.5 pt-2 text-sm text-ink">
                 <p className="flex items-start gap-2.5">
                   <Icon
                     name="mapPin"
-                    size={18}
+                    size={17}
                     className="mt-0.5 shrink-0 text-accent"
                   />
                   <span>
-                    {confirmed.address.street} · {confirmed.address.cityState} ·
-                    CEP {confirmed.address.postalCode}
+                    {confirmed.address.street} · {confirmed.address.cityState}
                   </span>
                 </p>
                 <p className="flex items-center gap-2.5 text-muted">
                   <Icon
                     name="clock"
-                    size={18}
+                    size={17}
                     className="shrink-0 text-green"
                   />
                   <span>{confirmed.hours}</span>
@@ -65,7 +63,7 @@ export function VisitMapSection() {
                 Traçar rota
               </WhiteContactOrbitButton>
               <ArrowButton href="/contato" variant="outline">
-                Canais de atendimento
+                Contato
               </ArrowButton>
             </div>
           </div>
@@ -76,7 +74,7 @@ export function VisitMapSection() {
               title="Mapa de localização da Recanto Garden na Rodovia Floriano Rodrigues Pinheiro, km 9,5"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0"
+              className="absolute inset-0 h-full w-full border-0 grayscale-[0.35] contrast-[1.04]"
             />
           </div>
         </div>
