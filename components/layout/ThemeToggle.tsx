@@ -46,12 +46,10 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-pressed={isDark}
       aria-label={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
-      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[var(--radius-chip)] border border-line bg-surface px-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-2 cursor-pointer"
+      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink transition-colors hover:bg-surface-2 cursor-pointer"
     >
       <Icon name={isDark ? "sun" : "moon"} size={18} />
-      <span className="hidden xl:inline text-xs">
-        {isDark ? "Claro" : "Escuro"}
-      </span>
+      <span className="sr-only">{isDark ? "Claro" : "Escuro"}</span>
     </button>
   );
 }

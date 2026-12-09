@@ -27,7 +27,7 @@ export function CtaBand() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-chip)] bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-92"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-surface px-6 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-92"
           >
             <Icon name="whatsapp" size={17} />
             <span>Chamar no WhatsApp</span>

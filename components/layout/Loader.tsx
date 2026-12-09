@@ -2,7 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-const PETAL_ANGLES = [0, 72, 144, 216, 288];
+// Flor botânica em duas camadas: 4 pétalas externas + 4 pétalas internas desabrochando por marco real
+const OUTER_ANGLES = [0, 90, 180, 270];
+const INNER_ANGLES = [45, 135, 225, 315];
 
 function subscribeNoop() {
   return () => {};
@@ -29,7 +31,7 @@ export function Loader() {
     getSkipSnapshot,
     getSkipServerSnapshot
   );
-  const [petalsLit, setPetalsLit] = useState(1);
+  const [stage, setStage] = useState(1); // 1..8 pétalas
   const [fading, setFading] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -45,61 +47,53 @@ export function Loader() {
     const finish = () => {
       if (cancelled || done) return;
       done = true;
-      setPetalsLit(5);
+      setStage(8);
       try {
         sessionStorage.setItem("rg-loaded", "1");
       } catch {
         // ignora
       }
-      setFading(true);
       window.setTimeout(() => {
-        if (!cancelled) {
-          document.documentElement.dataset.rgLoaded = "1";
-          setDismissed(true);
-        }
-      }, 260);
+        if (cancelled) return;
+        setFading(true);
+        window.setTimeout(() => {
+          if (!cancelled) {
+            document.documentElement.dataset.rgLoaded = "1";
+            setDismissed(true);
+          }
+        }, 260);
+      }, 120);
     };
 
-    const advance = () => {
-      setPetalsLit((prev) => Math.min(5, prev + 1));
+    const bump = (to: number) => {
+      setStage((prev) => Math.max(prev, to));
     };
 
-    const stepTimer = window.setTimeout(() => {
-      if (!cancelled) advance();
-    }, 30);
+    const t1 = window.setTimeout(() => {
+      if (!cancelled) bump(3);
+    }, 40);
 
     const fontPromise =
       document.fonts?.ready?.then(() => {
-        if (!cancelled) advance();
+        if (!cancelled) bump(5);
       }) ?? Promise.resolve();
 
-    const heroImg = document.querySelector<HTMLImageElement>("[data-hero-lcp]");
-    const heroPromise = heroImg
-      ? heroImg.complete
-        ? Promise.resolve().then(() => {
-            if (!cancelled) advance();
-          })
-        : new Promise<void>((resolve) => {
-            const onDone = () => {
-              if (!cancelled) advance();
-              resolve();
-            };
-            heroImg.addEventListener("load", onDone, { once: true });
-            heroImg.addEventListener("error", onDone, { once: true });
-          })
-      : Promise.resolve().then(() => {
-          if (!cancelled) advance();
-        });
-
-    Promise.all([fontPromise, heroPromise]).then(() => {
-      window.setTimeout(finish, 90);
+    const framePromise = new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        if (!cancelled) bump(7);
+        resolve();
+      });
     });
 
-    const maxTimer = window.setTimeout(finish, 1100);
+    Promise.all([fontPromise, framePromise]).then(() => {
+      window.setTimeout(finish, 180);
+    });
+
+    const maxTimer = window.setTimeout(finish, 1150);
 
     return () => {
       cancelled = true;
-      window.clearTimeout(stepTimer);
+      window.clearTimeout(t1);
       window.clearTimeout(maxTimer);
     };
   }, [shouldSkip]);
@@ -114,33 +108,70 @@ export function Loader() {
       }`}
     >
       <svg
-        width="68"
-        height="68"
-        viewBox="0 0 68 68"
+        width="92"
+        height="92"
+        viewBox="0 0 92 92"
         fill="none"
         className="mb-3"
       >
-        {PETAL_ANGLES.map((angle, index) => {
-          const lit = index < petalsLit;
+        {/* Sépala / folhas de base */}
+        <path
+          d="M46 72 C34 68 27 59 27 51 C35 51 43 58 46 72Z"
+          fill="var(--green)"
+          opacity={stage >= 2 ? 0.85 : 0.25}
+          style={{ transition: "opacity 220ms ease" }}
+        />
+        <path
+          d="M46 72 C58 68 65 59 65 51 C57 51 49 58 46 72Z"
+          fill="var(--green)"
+          opacity={stage >= 2 ? 0.85 : 0.25}
+          style={{ transition: "opacity 220ms ease" }}
+        />
+
+        {/* Pétalas externas */}
+        {OUTER_ANGLES.map((angle, i) => {
+          const active = stage >= i + 1;
           return (
-            <ellipse
-              key={angle}
-              cx="34"
-              cy="17"
-              rx="6.2"
-              ry="12.5"
-              transform={`rotate(${angle} 34 34)`}
-              fill={lit ? "var(--accent)" : "var(--surface-2)"}
-              stroke="var(--green)"
+            <path
+              key={`outer-${angle}`}
+              d="M46 46 C38 34 38 18 46 11 C54 18 54 34 46 46Z"
+              fill={active ? "var(--accent)" : "var(--surface-2)"}
+              stroke="var(--surface)"
               strokeWidth="1.2"
               style={{
-                transition: "fill 180ms ease, opacity 180ms ease",
-                opacity: lit ? 0.95 : 0.45,
+                transformOrigin: "46px 46px",
+                transform: `rotate(${angle}deg) scale(${active ? 1 : 0.55})`,
+                opacity: active ? 0.94 : 0.2,
+                transition:
+                  "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, fill 220ms ease",
               }}
             />
           );
         })}
-        <circle cx="34" cy="34" r="4.6" fill="var(--green)" />
+
+        {/* Pétalas internas */}
+        {INNER_ANGLES.map((angle, i) => {
+          const active = stage >= i + 5;
+          return (
+            <path
+              key={`inner-${angle}`}
+              d="M46 46 C40 36 40 23 46 17 C52 23 52 36 46 46Z"
+              fill={active ? "#E28E64" : "var(--surface-2)"}
+              stroke="var(--surface)"
+              strokeWidth="1"
+              style={{
+                transformOrigin: "46px 46px",
+                transform: `rotate(${angle}deg) scale(${active ? 1 : 0.45})`,
+                opacity: active ? 0.96 : 0.16,
+                transition:
+                  "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, fill 220ms ease",
+              }}
+            />
+          );
+        })}
+
+        <circle cx="46" cy="46" r="5.5" fill="var(--green)" />
+        <circle cx="46" cy="46" r="2.2" fill="#F2C572" />
       </svg>
       <span className="font-serif text-sm tracking-wide text-muted">
         Recanto Garden

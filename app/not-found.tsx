@@ -2,7 +2,7 @@ import { ArrowButton } from "@/components/ui/ArrowButton";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-4 py-20 sm:px-6">
+    <section className="mx-auto flex max-w-2xl flex-col items-start gap-4 px-4 pt-28 pb-20 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-accent">
         Página não encontrada
       </p>

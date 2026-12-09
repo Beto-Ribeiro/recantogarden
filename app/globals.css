@@ -5,18 +5,20 @@
   --surface: #fffcf6;
   --surface-2: #ede5d6;
   --ink: #1f2a22;
+  --ink-rgb: 31, 42, 34;
   --muted: #4e564c;
   --line: #dcd1bf;
   --green: #385843;
   --sage: #61806a;
   --accent: #a2441e;
   --accent-ink: #fffcf6;
+  --shadow-rgb: 27, 36, 29;
   --scrim: rgba(18, 25, 20, 0.56);
-  --nav-bg: rgba(255, 252, 246, 0.92);
-  --shadow-float: 0 10px 28px -10px rgba(27, 36, 29, 0.18), 0 2px 8px -2px rgba(27, 36, 29, 0.08);
-  --radius-chip: 6px;
-  --radius-card: 14px;
-  --radius-float: 20px;
+  --nav-bg: rgba(255, 252, 246, 0.9);
+  --shadow-float: 0 12px 32px -10px rgba(27, 36, 29, 0.2), 0 2px 10px -2px rgba(27, 36, 29, 0.08);
+  --radius-chip: 9999px;
+  --radius-card: 22px;
+  --radius-float: 30px;
 }
 
 [data-theme="dark"] {
@@ -24,15 +26,17 @@
   --surface: #1b231e;
   --surface-2: #242e28;
   --ink: #ece6da;
+  --ink-rgb: 236, 230, 218;
   --muted: #b0b5ac;
   --line: #2f3a33;
   --green: #9db8a2;
   --sage: #708f77;
   --accent: #e28e64;
   --accent-ink: #18130f;
+  --shadow-rgb: 0, 0, 0;
   --scrim: rgba(11, 16, 13, 0.66);
-  --nav-bg: rgba(27, 35, 30, 0.92);
-  --shadow-float: 0 12px 30px -10px rgba(0, 0, 0, 0.55), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+  --nav-bg: rgba(27, 35, 30, 0.9);
+  --shadow-float: 0 14px 34px -10px rgba(0, 0, 0, 0.58), 0 2px 10px -2px rgba(0, 0, 0, 0.34);
 }
 
 @theme inline {
@@ -50,11 +54,16 @@
   --font-serif: var(--font-vollkorn), Georgia, serif;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
 html {
   background-color: var(--bg);
   color: var(--ink);
   scroll-behavior: smooth;
   color-scheme: light;
+  overflow-x: clip;
 }
 
 html[data-theme="dark"] {
@@ -83,8 +92,8 @@ body {
   z-index: 100;
   background: var(--accent);
   color: var(--accent-ink);
-  padding: 10px 16px;
-  border-radius: var(--radius-chip);
+  padding: 10px 18px;
+  border-radius: 9999px;
   font-weight: 600;
 }
 .skip-link:focus {
@@ -109,48 +118,68 @@ html[data-rg-loaded="1"] .rg-loader {
   animation: rg-loader-fallback 0.25s ease 1.3s forwards;
 }
 
-/* Reveal progressivo: só oculta se JS estiver ativo */
+/* Transição de rota inspirada no padrão Details.so */
+@keyframes rg-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rg-page-transition {
+  animation: rg-page-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reveal progressivo no scroll: só oculta se JS estiver ativo */
 html.js .rg-reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px);
   transition:
-    opacity 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .rg-reveal[data-direction="scale"] {
+  transform: translateY(14px) scale(0.965);
 }
 
 html.js .rg-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* Máscara orgânica discreta para projetos */
 html.js .rg-mask-reveal {
   clip-path: inset(6% 4% 6% 4% round 26px 8px 26px 8px);
   transition:
-    clip-path 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    opacity 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    clip-path 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.js .rg-mask-reveal.is-visible {
-  clip-path: inset(0% 0% 0% 0% round 14px);
+  clip-path: inset(0% 0% 0% 0% round 22px);
 }
 
-/* Parallax leve na imagem da hero sem scroll hijacking */
-@supports (animation-timeline: scroll()) {
-  @keyframes rg-hero-drift {
+/* Efeitos de scroll vinculados à viewport (progressive enhancement) */
+@supports (animation-timeline: view()) {
+  @keyframes rg-scroll-float-y {
     from {
-      transform: translateY(0) scale(1.03);
+      transform: translateY(14px);
     }
     to {
-      transform: translateY(28px) scale(1.06);
+      transform: translateY(-14px);
     }
   }
 
-  .rg-hero-media {
-    animation: rg-hero-drift linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 700px;
+  .rg-scroll-float {
+    animation: rg-scroll-float-y linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
   }
 }
 
@@ -206,12 +235,262 @@ html.js .rg-mask-reveal.is-visible {
   transform: scale(0.985);
 }
 
-/* Scrollbar discreta no trilho de categorias mobile */
+/* Palco estúdio para visualização 3D em vaso único */
+.rg-studio-stage {
+  background:
+    radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--surface) 88%, var(--sage) 12%) 0%, var(--surface-2) 72%, color-mix(in srgb, var(--surface-2) 82%, var(--green) 18%) 100%);
+}
+
+[data-theme="dark"] .rg-studio-stage {
+  background:
+    radial-gradient(circle at 50% 32%, color-mix(in srgb, var(--surface-2) 78%, var(--sage) 22%) 0%, var(--surface) 72%, #0e1410 100%);
+}
+
+/* Scrollbar discreta */
 .no-scrollbar {
   scrollbar-width: none;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ══ Image accordion ════════════════════════════════════════
+   A row of pictures cropped to slivers, one of which opens
+   under the pointer. The arithmetic of who pays for that is
+   in Accordion.tsx — five grow numbers on five springs — and
+   what is here is the box they negotiate inside and the crop
+   that keeps a photograph a photograph while it happens. */
+.acc {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  /* the strip's radius is set in the component and it is the
+     SAME number every picture takes — see RMAX in
+     Accordion.tsx. It used to be a flat 12 of its own, which
+     cut the first picture's left corners and the last one's
+     right at a radius the other three never saw.
+
+     The clip stays because flex widths land on fractions and a
+     cell can overhang its container by a sub-pixel; it is no
+     longer doing any shaping of its own. */
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  /* a picture is not a text selection, and a finger dragged
+     across the strip should read as a hover rather than as an
+     attempt to scroll the page sideways */
+  touch-action: pan-y;
+}
+
+.acc-cell {
+  position: relative;
+  /* ── the grow number is the WHOLE story ──────────────────
+     `flex-basis: 0` so nothing is reserved before the
+     negotiation starts — with `auto` the pictures' own widths
+     get a vote and the grow numbers only divide what is left
+     over, which makes the same setting mean different things
+     at different counts.
+
+     And `min-width: 0`, which is the one that bites: a flex
+     item will not shrink below its content by default, and
+     the content here is an image. Without it the four
+     pictures paying for the open one stop shrinking at their
+     intrinsic width and the row overflows its own strip. */
+  flex-basis: 0;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* the radius is set per cell from the gap — see RMAX in
+     Accordion.tsx — because a rounded picture against a
+     rounded picture with no air between them shows a notch of
+     page at every join */
+}
+
+.acc-cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* ── `cover`, and the height is what fixes the scale ──────
+     The strip's height never changes, and the pictures are
+     all the same ratio, so the scale `cover` picks never
+     changes either. Widening a cell therefore admits more of
+     the photograph on each side and moves nothing that was
+     already showing — which is what makes this read as a
+     window opening rather than as a picture being pulled
+     about. `contain` would letterbox and a plain width would
+     stretch; both were the wrong answer to the same question. */
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+/* ══ Carousel ═══════════════════════════════════════════════
+   A row of cards that drift at rest, give under the pointer,
+   and can be thrown. Three motions on three nested elements,
+   one transform each — see the note in Carousel.tsx for why
+   they cannot share a node. */
+.car {
+  position: relative;
+  --font-ui: var(--font-sans);
+  font-family: var(--font-ui);
+}
+
+/* ── the frame is only a frame ─────────────────────────────
+   No background, no clip, no mask. This was a box that cut
+   the cards at its edges, and before that a mask that faded
+   them out there, and both were answers to the question of
+   what happens to a card when it runs out of block. The cards
+   are on a ring now and never reach an edge, so the question
+   is gone and so is everything that was answering it.
+
+   Which also means nothing here forces `transform-style:
+   flat` any more — overflow and mask both did, and both were
+   safe only because the perspective sits two levels down on
+   `.car-float`. It no longer has to be. */
+.car-track {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.car-track[data-held="true"] {
+  cursor: grabbing;
+}
+
+.car-track:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(var(--ink-rgb), 0.4);
+  border-radius: 24px;
+}
+
+/* the slot holds WHERE on the ring and the card's own resting
+   ANGLE, written per frame by the component — so it carries no
+   transition of its own, or the easing and the drag would
+   re-interpolate against each other and what you would see is
+   the transition rather than the finger */
+.car-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+/* ── the drift ──────────────────────────────────────────────
+   Keyframes rather than a loop: a rAF per card would be a
+   permanent loop for motion nobody is watching, and a wall
+   holding several of these blocks would run a dozen. This
+   runs on the compositor and pauses itself when the tab
+   hides. The period is set per card and deliberately does not
+   divide into its neighbours' — that is what stops the row
+   breathing in unison.
+
+   The perspective lives HERE, not on the track: on the track
+   a card at the edge of the row would tilt toward the middle
+   of the stage rather than toward the finger on it. Each card
+   is its own object being touched and wants its own vanishing
+   point. */
+.car-float {
+  width: 100%;
+  height: 100%;
+  perspective: 760px;
+  animation: car-bob 5s ease-in-out infinite;
+}
+
+.car-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  /* no transition: the tilt is sprung in the component, and a
+     transition on top would be a second opinion about how this
+     card settles */
+}
+
+.car-sheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+@keyframes car-bob {
+  0%,
+  100% {
+    transform: translateY(calc(var(--lift, 4px) * -1))
+      rotate(calc(var(--sway, 1deg) * -1));
+  }
+  50% {
+    transform: translateY(var(--lift, 4px)) rotate(var(--sway, 1deg));
+  }
+}
+
+/* ══ Card swap ════════════════════════════════════════════
+   lab/CardSwap.tsx. A stack in depth; each card's slot arrives as
+   --t. Cards are the slab, a title row and a photo with a concentric
+   corner. No shadows: depth is the stack and a hairline edge */
+.csw {
+  --fill-slab: var(--surface);
+  --fill-on: var(--ink);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.csw-stage {
+  position: absolute;
+  left: 30px;
+  bottom: 24px;
+  /* flat, so paint order is the z-index: a card sent back goes behind
+     at once. The origin is the block's middle, where it was on .csw */
+  perspective: 1000px;
+  perspective-origin: 150px 95px;
+}
+
+/* a card is a photo in a thin slab frame, its corner concentric
+   with the photo's, and a solid label pill in the corner */
+.csw-card {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--fill-slab, #fff);
+  color: var(--fill-on, #17181a);
+  box-shadow: 0 0 0 1px
+    color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+
+.csw-card[data-front] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.csw-card[data-front]:active {
+  cursor: grabbing;
+}
+
+.csw-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.csw-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--fill-slab, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -224,6 +503,14 @@ html.js .rg-mask-reveal.is-visible {
     animation: none !important;
   }
 
+  .rg-page-transition {
+    animation: none !important;
+  }
+
+  .car-float {
+    animation: none;
+  }
+
   html.js .rg-reveal,
   html.js .rg-mask-reveal {
     opacity: 1 !important;
@@ -232,7 +519,7 @@ html.js .rg-mask-reveal.is-visible {
     transition: none !important;
   }
 
-  .rg-hero-media {
+  .rg-scroll-float {
     animation: none !important;
     transform: none !important;
   }

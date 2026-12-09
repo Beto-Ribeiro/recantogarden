@@ -17,7 +17,7 @@ export default function ContatoPage() {
   const { confirmed } = company;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <section className="mx-auto max-w-6xl px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-widest text-muted">
           Atendimento direto
@@ -116,7 +116,7 @@ export default function ContatoPage() {
               href={confirmed.address.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-chip)] border border-line bg-bg px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-green"
+              className="mt-4 inline-flex min-h-[46px] items-center gap-2 rounded-full border border-line bg-bg px-5 py-2 text-sm font-medium text-ink transition-colors hover:border-green"
             >
               <span>Abrir no Google Maps</span>
               <Icon name="arrow" size={15} />
@@ -127,6 +127,15 @@ export default function ContatoPage() {
         <div className="lg:col-span-7">
           <ContactForm />
         </div>
+      </div>
+
+      <div className="mt-8 overflow-hidden rounded-[var(--radius-float)] border border-line bg-surface-2">
+        <iframe
+          src="https://www.google.com/maps?q=Rod.+Floriano+Rodrigues+Pinheiro,+701+km+9.5+Tremembe+SP+12020-000&output=embed"
+          title="Mapa da Recanto Garden na SP-123"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-[320px] w-full border-0 sm:h-[380px]"
+        />
       </div>
     </section>
   );

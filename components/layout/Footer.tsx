@@ -7,7 +7,7 @@ export function Footer() {
   const { confirmed } = company;
 
   return (
-    <footer className="border-t border-line bg-surface-2/60 pb-[calc(88px+env(safe-area-inset-bottom,0px))] lg:pb-0">
+    <footer className="border-t border-line bg-surface-2/60 pb-[calc(94px+env(safe-area-inset-bottom,0px))] lg:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <p className="font-serif text-lg font-semibold text-ink">
@@ -79,7 +79,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram da Recanto Garden"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-chip)] border border-line bg-surface text-ink transition-colors hover:border-green"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-green"
             >
               <Icon name="instagram" size={18} />
             </a>
@@ -88,7 +88,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook da Recanto Garden"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[var(--radius-chip)] border border-line bg-surface text-ink transition-colors hover:border-green"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-green"
             >
               <Icon name="facebook" size={18} />
             </a>

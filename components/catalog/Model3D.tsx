@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Model3DAsset } from "@/lib/types";
 import type { ModelViewerElement } from "@/types/model-viewer";
 import { Icon } from "@/components/ui/Icon";
+import { WhiteContactOrbitButton } from "@/components/microkit/WhiteContactOrbitButton";
 
 interface Model3DProps {
   model: Model3DAsset;
@@ -84,7 +85,7 @@ export function Model3D({ model, productName }: Model3DProps) {
             id="heading-3d"
             className="font-serif text-lg font-semibold text-ink"
           >
-            Visualização 3D demonstrativa
+            Visualização 3D em vaso
           </h2>
         </div>
 
@@ -95,7 +96,7 @@ export function Model3D({ model, productName }: Model3DProps) {
               setActive(false);
               setLoading(false);
             }}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--radius-chip)] border border-line px-3 text-xs font-medium text-ink hover:bg-surface-2 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line px-4 text-xs font-medium text-ink hover:bg-surface-2 cursor-pointer"
           >
             <Icon name="close" size={14} />
             <span>Fechar 3D</span>
@@ -103,7 +104,13 @@ export function Model3D({ model, productName }: Model3DProps) {
         ) : null}
       </div>
 
-      <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-chip)] border border-line bg-surface-2">
+      <div className="rg-studio-stage relative mt-3 aspect-[4/4] w-full overflow-hidden rounded-[var(--radius-card)] border border-line">
+        {/* Arco decorativo discreto do palco botânico */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-6 bottom-0 rounded-t-full border border-b-0 border-green/12"
+        />
+
         {active ? (
           <>
             <model-viewer
@@ -112,11 +119,12 @@ export function Model3D({ model, productName }: Model3DProps) {
               poster={model.poster}
               alt={model.alt}
               camera-controls
+              auto-rotate
               touch-action="pan-y"
               interaction-prompt="auto"
-              interaction-prompt-threshold={1800}
-              shadow-intensity="0.6"
-              exposure="1"
+              interaction-prompt-threshold={1600}
+              shadow-intensity="0.85"
+              exposure="1.05"
               max-camera-orbit="auto auto 150%"
               loading="eager"
               style={{ width: "100%", height: "100%", display: "block" }}
@@ -124,7 +132,7 @@ export function Model3D({ model, productName }: Model3DProps) {
             {loading ? (
               <div
                 aria-live="polite"
-                className="pointer-events-none absolute inset-x-3 bottom-3 rounded-[var(--radius-chip)] bg-surface/92 px-3 py-2 text-center text-xs font-medium text-ink"
+                className="pointer-events-none absolute inset-x-4 bottom-4 rounded-full bg-surface/92 px-4 py-2 text-center text-xs font-medium text-ink"
               >
                 Carregando modelo 3D de {productName}...
               </div>
@@ -139,16 +147,13 @@ export function Model3D({ model, productName }: Model3DProps) {
               sizes="(max-width: 1023px) 92vw, 44vw"
               className="object-contain p-4"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-[#131915]/55 via-transparent to-transparent p-4">
-              <button
-                type="button"
+            <div className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-[#131915]/40 via-transparent to-transparent p-5">
+              <WhiteContactOrbitButton
                 onClick={activate3D}
-                disabled={loading}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-chip)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink shadow-sm transition-opacity hover:opacity-92 disabled:opacity-70 cursor-pointer"
+                variant="accent"
               >
-                <Icon name="cube" size={17} />
-                <span>{loading ? "Preparando 3D..." : "Ver em 3D"}</span>
-              </button>
+                {loading ? "Preparando 3D..." : "Ver em 3D"}
+              </WhiteContactOrbitButton>
             </div>
           </div>
         )}
@@ -163,8 +168,8 @@ export function Model3D({ model, productName }: Model3DProps) {
           {active
             ? "Arraste para girar e use pinça ou rolagem para aproximar. "
             : ""}
-          Representação ilustrativa: aparência, escala e cores reais podem
-          variar.
+          Representação ilustrativa de um vaso único: aparência, escala e cores
+          reais podem variar.
         </p>
       )}
     </section>

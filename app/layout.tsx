@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Loader } from "@/components/layout/Loader";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeScript } from "@/components/layout/ThemeScript";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { company } from "@/data/company";
 import {
   siteDefaultTitle,
@@ -124,6 +125,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
+        <ScrollProgress />
         <Loader />
         <SiteHeader />
         <main id="conteudo" className="flex-1">

@@ -28,7 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.model3d ? (
           <span
             aria-label="Disponível em 3D"
-            className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-[var(--radius-chip)] border border-line/80 bg-surface/92 px-2 py-1 text-[11px] font-semibold text-green backdrop-blur-xs"
+            className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-line/80 bg-surface/92 px-2.5 py-1 text-[11px] font-semibold text-green backdrop-blur-xs"
           >
             <Icon name="cube" size={13} />
             <span>3D</span>

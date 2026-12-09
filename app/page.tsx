@@ -1,19 +1,19 @@
-import { CategoryRail } from "@/components/home/CategoryRail";
-import { CtaBand } from "@/components/home/CtaBand";
-import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { BrandStorySection } from "@/components/home/BrandStorySection";
+import { FeaturedCarouselSection } from "@/components/home/FeaturedCarouselSection";
 import { Hero } from "@/components/home/Hero";
-import { ProjectsTeaser } from "@/components/home/ProjectsTeaser";
-import { Services } from "@/components/home/Services";
+import { OrnamentalAccordionSection } from "@/components/home/OrnamentalAccordionSection";
+import { Showcase3DSection } from "@/components/home/Showcase3DSection";
+import { VisitMapSection } from "@/components/home/VisitMapSection";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <CategoryRail />
-      <FeaturedProducts />
-      <Services />
-      <ProjectsTeaser />
-      <CtaBand />
+      <FeaturedCarouselSection />
+      <BrandStorySection />
+      <Showcase3DSection />
+      <OrnamentalAccordionSection />
+      <VisitMapSection />
     </>
   );
 }

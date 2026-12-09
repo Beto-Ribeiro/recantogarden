@@ -7,7 +7,7 @@ export const imageCredits: ImageCredit[] = [
     creator: "Faisal Ahammad (WordPress Photo Directory)",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/842677c111/",
-    usage: "Imagem principal da página inicial e recorte Open Graph",
+    usage: "Recorte Open Graph",
   },
   {
     file: "/images/hero/estufa-suspensa.jpg",
@@ -16,7 +16,7 @@ export const imageCredits: ImageCredit[] = [
     license: "CC0 1.0",
     sourceUrl:
       "https://www.rawpixel.com/image/3284676/free-photo-image-roof-garden-arbour-birch",
-    usage: "Página Sobre",
+    usage: "Página Sobre e CardSwap",
   },
   {
     file: "/images/products/anturio.jpg",
@@ -25,7 +25,7 @@ export const imageCredits: ImageCredit[] = [
     license: "CC0 1.0",
     sourceUrl:
       "https://www.rawpixel.com/image/4023888/photo-image-flower-plant-red-flowers",
-    usage: "Produto Antúrio (foto principal)",
+    usage: "Produto Antúrio, Carousel e CardSwap",
   },
   {
     file: "/images/products/anturio-detalhe.jpg",
@@ -37,21 +37,12 @@ export const imageCredits: ImageCredit[] = [
     usage: "Produto Antúrio (galeria)",
   },
   {
-    file: "/images/products/primavera.jpg",
-    title: "Bougainvillea Flowers",
-    creator: "Vikram Mudaliar (StockSnap)",
-    license: "CC0 1.0",
-    sourceUrl:
-      "https://stocksnap.io/photo/bougainvillea-flowers-VZWH4VMI19",
-    usage: "Produto Primavera / Buganvília (foto principal)",
-  },
-  {
     file: "/images/products/primavera-detalhe.jpg",
     title: "Red bougainvillea flowers blooming on a green vine",
     creator: "Fozle Rabbi (WordPress Photo Directory)",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/6796af3c58/",
-    usage: "Produto Primavera / Buganvília (galeria)",
+    usage: "ImageAccordion e galeria de flores",
   },
   {
     file: "/images/products/pachira.jpg",
@@ -59,7 +50,7 @@ export const imageCredits: ImageCredit[] = [
     creator: "WordPress Photo Directory",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/7886a1c665/",
-    usage: "Produto Pachira / Monguba",
+    usage: "Produto Pachira, Carousel e ImageAccordion",
   },
   {
     file: "/images/products/frutifera-citrica.jpg",
@@ -70,20 +61,12 @@ export const imageCredits: ImageCredit[] = [
     usage: "Produto Frutífera cítrica em vaso",
   },
   {
-    file: "/images/products/calathea-orbifolia.jpg",
-    title: "Calathea orbifolia 3D botanical render",
-    creator: "Poly Haven",
-    license: "CC0 1.0",
-    sourceUrl: "https://polyhaven.com/a/calathea_orbifolia_01",
-    usage: "Produto Calathea orbifolia e pôster 3D",
-  },
-  {
     file: "/images/products/aglaonema.jpg",
     title: "Speckled houseplant in ceramic pot",
     creator: "Alina Kakshapati (WordPress Photo Directory)",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/6436a312bc/",
-    usage: "Produto Aglaonema",
+    usage: "Produto Aglaonema, Carousel e ImageAccordion",
   },
   {
     file: "/images/products/palmeira-leque.jpg",
@@ -91,7 +74,7 @@ export const imageCredits: ImageCredit[] = [
     creator: "Camila Rayza Mendoza Vargas (WordPress Photo Directory)",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/3306a0e2d1/",
-    usage: "Produto Palmeira-leque",
+    usage: "Produto Palmeira-leque e ImageAccordion",
   },
   {
     file: "/images/products/areca.jpg",
@@ -99,7 +82,7 @@ export const imageCredits: ImageCredit[] = [
     creator: "dhanniya V (WordPress Photo Directory)",
     license: "CC0 1.0",
     sourceUrl: "https://wordpress.org/photos/photo/4996a2049a/",
-    usage: "Produto Palmeira-areca",
+    usage: "Produto Palmeira-areca, Carousel, CardSwap e ImageAccordion",
   },
   {
     file: "/images/products/trombeteira.jpg",
@@ -124,7 +107,7 @@ export const imageCredits: ImageCredit[] = [
     license: "CC0 1.0",
     sourceUrl:
       "https://www.rawpixel.com/image/3301148/free-photo-image-clay-animal-beverage",
-    usage: "Produto Vaso de barro",
+    usage: "Produto Vaso de barro, Carousel e CardSwap",
   },
   {
     file: "/images/products/vaso-ceramica.jpg",
@@ -133,7 +116,7 @@ export const imageCredits: ImageCredit[] = [
     license: "CC0 1.0",
     sourceUrl:
       "https://www.rawpixel.com/image/3285346/free-photo-image-plant-pot-indoor-plant",
-    usage: "Produto Vaso de cerâmica esmaltado",
+    usage: "Galeria de vasos em cerâmica",
   },
   {
     file: "/images/products/substrato.jpg",
@@ -209,27 +192,27 @@ export const imageCredits: ImageCredit[] = [
     usage: "Projeto ilustrativo — Cerca viva residencial",
   },
   {
-    file: "/models/anthurium_botany_01.glb",
-    title: "Anthurium Botany 01 (3D)",
+    file: "/models/potted_plant_01.glb",
+    title: "Potted Plant 01 (3D único em vaso)",
     creator: "Poly Haven",
     license: "CC0 1.0",
-    sourceUrl: "https://polyhaven.com/a/anthurium_botany_01",
-    usage: "Visualização 3D sob demanda — Antúrio",
+    sourceUrl: "https://polyhaven.com/a/potted_plant_01",
+    usage: "Visualização 3D sob demanda — Gerânio em vaso taça de barro",
   },
   {
-    file: "/models/calathea_orbifolia_01.glb",
-    title: "Calathea Orbifolia 01 (3D)",
+    file: "/models/potted_plant_02.glb",
+    title: "Potted Plant 02 (3D único em vaso)",
     creator: "Poly Haven",
     license: "CC0 1.0",
-    sourceUrl: "https://polyhaven.com/a/calathea_orbifolia_01",
-    usage: "Visualização 3D sob demanda — Calathea orbifolia",
+    sourceUrl: "https://polyhaven.com/a/potted_plant_02",
+    usage: "Visualização 3D sob demanda — Singônio em vaso bojudo",
   },
   {
-    file: "/models/pachira_aquatica_01.glb",
-    title: "Pachira Aquatica 01 (3D)",
+    file: "/models/potted_plant_04.glb",
+    title: "Potted Plant 04 (3D único em vaso)",
     creator: "Poly Haven",
     license: "CC0 1.0",
-    sourceUrl: "https://polyhaven.com/a/pachira_aquatica_01",
-    usage: "Visualização 3D sob demanda — Pachira / Monguba",
+    sourceUrl: "https://polyhaven.com/a/potted_plant_04",
+    usage: "Visualização 3D sob demanda — Haworthia em vaso cerâmico",
   },
 ];

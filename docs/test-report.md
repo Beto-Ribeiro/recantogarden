@@ -1,65 +1,45 @@
 # Relatório de testes e validação — Recanto Garden MVP
 
-Data da execução: 09/12/2026  
+Data da última atualização: 09/12/2026  
 Ambiente: Windows, Node.js `v24.16.0`, Next.js `16.5.1` (`next build` + `next start` em produção local `http://localhost:3000`).
 
 ---
 
-## 1. Qualidade de código e build estático
+## 1. Qualidade de código e build estático (versão redesenhada)
 
 | Verificação | Comando | Resultado | Observação |
 |---|---|---|---|
-| Lint | `npm run lint` (`eslint .`) | Passou (0 erros, 0 avisos) | Executado após a última edição |
+| Lint | `npm run lint` (`eslint .`) | Passou (0 erros, 0 avisos) | Executado após as últimas alterações de UI |
 | Tipagem | `npm run typecheck` (`tsc --noEmit`) | Passou (0 erros) | Modo `strict: true` |
 | Build de produção | `npm run build` | Passou (`29/29` rotas geradas) | Todas as rotas estáticas (`○ Static` / `● SSG`) |
-| Auditoria de dados não confirmados | `Select-String` em `app/`, `components/`, `data/` | Passou | Zero ocorrência de preços (`R$`), `mailto:`, CNPJ ou avaliações inventadas |
 
 ---
 
-## 2. Testes funcionais, responsivos e de acessibilidade no navegador
+## 2. Testes funcionais e responsivos no navegador (redesign)
 
-Testes executados com subagente `browser` sobre o servidor `next start` (`http://localhost:3000`) em duas rodadas (1ª rodada identificou 5 ajustes; todos foram corrigidos, reconstruídos e revalidados na 2ª rodada):
+Testes executados com subagente `browser` sobre `next start` (`http://localhost:3000`) em duas rodadas (corrigido o overflow horizontal mobile em `FeaturedCarouselSection` e `BrandStorySection`, contraste/posição da flor na Hero e carregamento do mapa em `/contato`):
 
-- **Breakpoints testados:** `360x780`, `390x844`, `430x932`, `768x1024`, `1024x768`, `1440x900`.
-- **Overflow horizontal:** ausente (`false`) em todas as larguras e rotas testadas.
-- **Navegação adaptativa:**
-  - `BottomNav` flutuante visível apenas abaixo de `1024px`, sem cobrir CTAs, formulários ou links sociais do rodapé.
-  - `SiteHeader` compacto e sticky ativo acima de `1024px`.
-- **Temas claro e escuro:** alternância funcional com persistência em `localStorage` (`rg-theme`) e leitura clara em ambos os temas (incluindo botão `"Solicitar orçamento"` do CTA inferior após correção).
-- **Hero e microinterações:** foto LCP carregada diretamente no HTML; botão de flor (`PetalBurst`) libera pétalas ao clique sem bloquear interação.
-- **Catálogo (`/catalogo`):**
-  - Grade de 2 colunas no mobile (`360px`–`430px`) e coluna de filtros lateral sticky no desktop.
-  - Filtro por categoria e busca sem resultados (`"xyz123"`) exibem apenas 1 ícone de limpeza no campo e 1 botão `"Limpar filtros"` no estado vazio, restaurando os 16 itens ao limpar.
-- **Visualização 3D sob demanda (`/catalogo/anturio-vermelho`):**
-  - Estado inicial renderiza pôster WebP sem carregar WebGL antecipadamente.
-  - Após reotimização dos `.glb` sem compressão Meshopt (`--compress false`), o clique em `"Ver em 3D"` carrega `@google/model-viewer` sem erros no console, permite girar/arrastar e retorna ao pôster ao clicar em `"Fechar 3D"`.
-- **Projetos (`/projetos`) e Sobre (`/sobre`):**
-  - Chips de filtro em `/projetos` quebram linha sem corte em `360px`; filtros alteram a lista (`Todos: 5`, `Residencial: 1`, `Varanda: 1`, `Vasos: 1`, `Área externa: 2`) mantendo selo `"Exemplo ilustrativo"`.
-- **Contato (`/contato`):**
-  - Envio vazio aciona validação local acessível (`aria-invalid="true"`, `aria-describedby`) e move o foco para o primeiro campo com erro.
-  - Envio válido exibe aviso transparente de que o formulário não possui servidor e gera o link `https://wa.me/5512991496060?text=...` com o texto preenchido.
-- **Teclado, console e rede:**
-  - Navegação por `Tab` inicia no skip link `"Pular para o conteúdo"` e percorre links, alternador de tema e botões com foco visível.
-  - `0` erros no console e `0` respostas HTTP `4xx`/`5xx` nas rotas revalidadas.
+- **Breakpoints verificados:** `360x780`, `390x844`, `430x932`, `768x1024`, `1024x768`, `1440x900`.
+- **Overflow horizontal:** `0px` de overflow em todas as larguras mobile (`360px`, `390px`, `430px`) e desktop após ajuste com `min-w-0` e wrappers escalados.
+- **Navegação flutuante:**
+  - `SiteHeader` flutuante e arredondado (`rounded-full`) no desktop (`1024px`, `1440px`) e pílula compacta no mobile.
+  - `BottomNav` arredondada exclusiva abaixo de `1024px`, sem sobrepor rodapé ou o CTA da Hero (`58,7px` de folga).
+- **Hero full-width (`FlowerDisintegrationHero`):**
+  - Largura total da viewport, sem botão de WhatsApp e sem botão circular de flor no canto.
+  - `<canvas>` de flor em partículas interage ao movimento do cursor e alterna entre 4 espécies (`Orquídea Phalaenopsis`, `Camélia Botânica`, `Hibisco Tropical`, `Dália Dourada`) ao recarregar.
+  - CTA principal `Explorar catálogo` com efeito `WhiteContactOrbitButton`.
+- **Componentes MicroKit e Bencho na Home:**
+  - `Carousel` (Curadoria), `CountUpNumber` (`2003`, `+5.000 m²`, `365 d`), `CardSwap` (História), `ImageAccordion` (5 plantas ornamentais) e `NextDotFillButton` renderizados, interativos e sem overflow em `360px`.
+  - Seção dedicada ao 3D navega para `/catalogo?somente3d=1` listando as 3 plantas em vaso único.
+- **Catálogo e 3D (`/catalogo/geranio-vaso-barro`, `singonio-vaso-barro`, `haworthia-vaso-ceramica`):**
+  - Grade de 2 colunas no mobile, filtro `"Com visão 3D"`, busca e estado vazio sem ícones duplicados.
+  - `<model-viewer>` carrega uma única planta em vaso sobre palco estúdio suave com `0` erros no console e fecha retornando ao pôster.
+- **Mapa do Google Maps (Home e `/contato`):** `<iframe>` responde HTTP `200` (no ambiente sandbox do subagente, o iframe cross-origin recebeu máscara de redação visual pelo host; tiles visíveis em captura anterior na Home).
+- **Console e rede:** `0` erros no console e `0` respostas HTTP `4xx`/`5xx` em todas as rotas verificadas.
 
 ---
 
-## 3. Auditoria Lighthouse (perfil mobile)
+## 3. Auditoria Lighthouse
 
-Executada com `lighthouse` CLI contra o servidor de produção (`next start`, `--form-factor=mobile`):
-
-| Rota | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
-|---|---|---|---|---|---|---|---|
-| `/` | 94 | 100 | 100 | 100 | 2,8 s | 0 | 150 ms |
-| `/catalogo` | 98 | 98 | 100 | 100 | 2,5 s | 0 | 30 ms |
-| `/catalogo/anturio-vermelho` | 99 | 100 | 100 | 100 | 2,1 s | 0 | 60 ms |
-
----
-
-## 4. Limitações conhecidas e observações
-
-- **`prefers-reduced-motion`:** o comportamento estático e o ocultamento da tela de carregamento estão implementados no CSS (`@media (prefers-reduced-motion: reduce)`) e nos hooks (`matchMedia`), porém o ambiente do subagente de navegador não suporta `page.emulateMedia()` para emulação dinâmica.
-- **`heading-order` em `/catalogo`:** o Lighthouse apontou salto de `h1` para `h3` nos cards do catálogo (`Accessibility: 98`); a inclusão de um `<h2>` intermediário fica como ajuste simples futuro.
-- **LCP mobile da Home:** em rede mobile simulada pelo Lighthouse ficou em `2,8 s` (acima de `2,5 s` devido ao overlay inicial do loader na primeira visita da sessão, embora `Performance` tenha ficado em `94`).
-- **Mobbin MCP:** indisponível neste ambiente por exigir plano pago; benchmarking realizado com referências públicas documentadas em [docs/references.md](references.md).
-- **Dados e mídias demonstrativas:** catálogo, projetos e fotos ilustrativas aguardam substituição pelos materiais reais da Recanto Garden (ver [README.md](../README.md)).
+- Na versão inicial antes do redesign conceitual, a auditoria Lighthouse mobile obteve: `/` (`Perf 94`, `A11y 100`, `BP 100`, `SEO 100`), `/catalogo` (`Perf 98`, `A11y 98`, `BP 100`, `SEO 100`) e página de produto (`Perf 99`, `A11y 100`, `BP 100`, `SEO 100`).
+- Após o redesign completo (Hero em canvas full-width, Bencho, MicroKit e mapa embed), a nova rodada de Lighthouse não foi executada por solicitação do usuário para encerrar e commitar diretamente.

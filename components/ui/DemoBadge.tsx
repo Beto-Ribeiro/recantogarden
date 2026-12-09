@@ -9,7 +9,7 @@ export function DemoBadge({
 }: DemoBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-[var(--radius-chip)] border border-line bg-surface-2/95 px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted ${className}`}
+      className={`inline-flex items-center rounded-full border border-line bg-surface-2/95 px-3 py-1 text-[11px] font-medium tracking-wide text-muted ${className}`}
     >
       {label}
     </span>

@@ -26,10 +26,10 @@ export function BottomNav() {
     <nav
       aria-label="Navegação principal"
       className="fixed inset-x-3 z-50 lg:hidden"
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)" }}
+      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
     >
       <div
-        className="relative mx-auto grid max-w-md grid-cols-5 items-center rounded-[var(--radius-float)] border border-line/90 p-1.5 backdrop-blur-md"
+        className="relative mx-auto grid max-w-md grid-cols-5 items-center rounded-full border border-line/90 p-1.5 backdrop-blur-md"
         style={{
           backgroundColor: "var(--nav-bg)",
           boxShadow: "var(--shadow-float)",
@@ -37,7 +37,7 @@ export function BottomNav() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-12px)/5)] rounded-[14px] bg-green/12 transition-transform duration-250 ease-out"
+          className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc((100%-12px)/5)] rounded-full bg-green/14 transition-transform duration-250 ease-out"
           style={{ transform: `translateX(${activeIndex * 100}%)` }}
         />
 
@@ -48,7 +48,7 @@ export function BottomNav() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`relative z-10 flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-[14px] px-1 text-[11px] font-medium transition-colors ${
+              className={`relative z-10 flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-full px-1 text-[11px] font-medium transition-colors ${
                 isActive ? "text-green font-semibold" : "text-muted hover:text-ink"
               }`}
             >

@@ -6,12 +6,16 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   organicMask?: boolean;
+  direction?: "up" | "scale";
+  delay?: number;
 }
 
 export function Reveal({
   children,
   className = "",
   organicMask = false,
+  direction = "up",
+  delay = 0,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -58,6 +62,8 @@ export function Reveal({
   return (
     <div
       ref={ref}
+      data-direction={direction}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={`${revealClass} ${visible ? "is-visible" : ""} ${className}`}
     >
       {children}

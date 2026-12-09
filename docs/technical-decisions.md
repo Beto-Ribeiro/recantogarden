@@ -1,57 +1,51 @@
 # Decisões técnicas, dependências e skills
 
-Data da verificação: 09/12/2026
+Data da atualização: 09/12/2026
 
-## 1. Avaliação das bibliotecas mencionadas no metaprompt
+## 1. Avaliação das referências e bibliotecas solicitadas
 
-Consulta realizada diretamente no registro público do npm (`npm view`) em 09/12/2026:
+Consulta verificada diretamente nos registros e fontes oficiais em 09/12/2026:
 
-| Nome solicitado | Resultado no npm | Versão / Licença / Última modificação | Diagnóstico e decisão |
+| Nome solicitado | Origem verificada | Licença / Formato | Diagnóstico e decisão |
 |---|---|---|---|
-| `microkit` | Encontrado: `Opiniated microservice toolkit` (`github.com/x-truder/microkit`) | `0.12.2` / MIT / `2022-06-19` | Toolkit de microsserviços sem relação com UI frontend e sem manutenção recente. **Não instalar.** |
-| `bencho` | Encontrado: `A command-line benchmarking tool.` | `0.2.0` / MIT / `2026-07-06` | Ferramenta de linha de comando para benchmark. **Não instalar.** |
-| `details.so` | `npm error 404 Not Found` | Inexistente no registro npm | Não é um pacote npm instalável (possível referência a um site/repositório de referências visuais). **Não inventar instalação.** |
-
-**Alternativa adotada para microinterações:** componentes próprios enxutos em React + CSS (`ArrowButton`, `PetalBurst`, `Reveal` com `IntersectionObserver`), sem bibliotecas externas pesadas de UI ou animação.
+| **MicroKit** (`@microkit/white-contact-orbit-button`) | [microkit.co](https://microkit.co) (autor Henrique Barone; registry compatível com `shadcn`: `https://microkit.co/r/white-contact-orbit-button.json`) | Componentes copy-paste em React + Tailwind | O pacote npm `microkit` (`0.12.2`, 2022) é um toolkit de microsserviços sem relação. O **MicroKit UI** real vem do registry em `microkit.co/r/*.json`. **Decisão:** adaptamos `WhiteContactOrbitButton`, `NextDotFillButton` e `CountUpNumber` em `components/microkit/` usando os ícones SVG próprios (sem adicionar `lucide-react` nem `shadcn` inteiro). |
+| **Bencho** (`ImageAccordion`, `Carousel`, `CardSwap`) | [bencho.dev](https://bencho.dev) (código-fonte fornecido e verificado com licença MIT) | MIT (`bencho.dev/licence`), React puro + CSS | O pacote npm `bencho` (`0.2.0`) é uma CLI de benchmark sem relação. Os componentes de UI do **Bencho** são copiados diretamente em React puro sem dependências extras. **Decisão:** integrados em `components/bencho/` preservando integralmente os comentários originais do autor e mapeando tokens locais. |
+| **Details.so** | [details.so](https://details.so) (404 no npm; catálogo web de microdetalhes de UI e motion) | Plataforma de referência/inspiração | Não é pacote instalável no npm. **Decisão:** aplicamos o padrão de transições de página e revelações ligadas ao scroll via `app/template.tsx`, `@view-transition`, `ScrollProgress` e `Reveal`. |
 
 ---
 
-## 2. Dependências escolhidas para o MVP
+## 2. Dependências instaladas no MVP
 
 | Pacote | Versão / Licença | Finalidade | Justificativa |
 |---|---|---|---|
-| `next` | `16.5.1` (MIT) | Framework App Router, SSG, `next/image`, `next/font` | Stack padrão Vercel com otimização nativa de fontes, imagens AVIF/WebP e metadados por rota |
-| `react` / `react-dom` | `19.x` (MIT) | Renderização de componentes Server e Client | Compatível com Next 16 |
-| `tailwindcss` | `v4` (MIT) | Estilização utilitária baseada em tokens CSS (`@theme`) | Sem runtime JS, suporta variáveis de tema claro/escuro com zero custo |
-| `@google/model-viewer` | `4.4.0` (Apache-2.0) | Visualização 3D GLB/GLTF sob demanda | Mais leve e compatível que montar cena Three.js/R3F inteira; carregado por `import()` apenas após clique na página de produto |
+| `next` | `16.5.1` (MIT) | App Router, SSG, `next/image`, `next/font/local` | Stack padrão Vercel com otimização nativa |
+| `react` / `react-dom` | `19.3.1` (MIT) | Interface Server e Client | Compatível com Next 16 |
+| `tailwindcss` | `v4` (MIT) | Tokens CSS (`@theme`) e responsividade mobile-first | Zero runtime JS |
+| `@google/model-viewer` | `4.4.0` (Apache-2.0) | Visualização 3D GLB sob demanda | Carregado por `import()` dinâmico apenas após clique em **Ver em 3D** |
 
 ### Dependências deliberadamente rejeitadas
 
-- `framer-motion` / `motion`: desnecessária para as 3 microinterações e transições do MVP; CSS puro + `IntersectionObserver` reduzem o bundle inicial.
-- `shadcn/ui`, `lucide-react`: evitados para não impor estética padrão e para manter controle total dos ~12 ícones SVG inline (`1.5px`).
-- `next-themes`: substituído por script inline síncrono (`ThemeScript.tsx`) no `<head>`, evitando flash de tema e dependência extra.
-- `three` / `@react-three/fiber`: substituídos por `@google/model-viewer` em apenas 3 espécies.
-- Ferramenta pontual de build de assets (executada via `npx` sem entrar no `package.json` de produção): `@gltf-transform/cli` para compactar modelos GLTF em `.glb` com texturas WebP, e `sharp` (devDependency se não houver binário global) para redimensionar fotos locais.
+- `lucide-react` / `shadcn/ui`: substituídos por `components/ui/Icon.tsx` (SVG inline `1.5px`) e componentes próprios com tokens da marca.
+- `framer-motion` / `three` / `@react-three/fiber`: evitados para manter o bundle mobile leve; o efeito de **Particle Disintegration** da hero usa `<canvas>` 2D nativo com offscreen sampling e `requestAnimationFrame` pausado fora da tela ou em `prefers-reduced-motion`.
 
 ---
 
 ## 3. Avaliação de skills do Antigravity
 
-| Skill | Origem | Utilidade para o MVP | Sobreposição / Risco | Decisão |
-|---|---|---|---|---|
-| `humanizer-pt-br` | Local (`~/.gemini/config/skills/humanizer-pt-br`) | Alta: remove clichês de IA e ajusta textos para português brasileiro natural | Nenhuma; leitura local apenas | **Usar** na revisão de todos os textos |
-| `react-best-practices` | Plugin Vercel (`vercel-plugin`) | Alta: evita waterfalls, reduz JS no cliente e orienta `next/dynamic` | Sem sobreposição; regras objetivas de Next/React | **Usar** como guia de implementação |
-| `motion-design` | Local (`~/.gemini/config/skills/motion-design`) | Média/Alta: calibra curvas de easing, durações e hierarquia de movimento | Sem risco; não exige instalar nada | **Usar** como referência de timing |
-| `deployments-cicd` | Plugin Vercel (`vercel-plugin`) | Média: orienta preparo de build e deploy na Vercel | Sem risco; não executar deploy não autorizado | **Usar** para validar compatibilidade Vercel |
-| `mobbin` (`best-practices`, `search`) | Plugin Mobbin | Baixa neste ambiente devido à limitação de plano pago no MCP | Não se aplica após recusa do servidor | **Documentada a limitação** |
-| Novas instalações de skills | — | Desnecessárias; o conjunto atual cobre UX, Next.js, movimento, texto e deploy | Evita inchaço de contexto | **Nenhuma skill extra instalada** |
+| Skill | Origem | Utilidade para o MVP | Decisão |
+|---|---|---|---|
+| `humanizer-pt-br` | Local (`~/.gemini/config/skills/humanizer-pt-br`) | Remove traços de escrita robótica e padroniza português natural | **Aplicada** em todos os textos |
+| `react-best-practices` | Plugin Vercel (`vercel-plugin`) | Orienta `next/dynamic`, remoção de waterfalls e redução de JS no cliente | **Aplicada** |
+| `motion-design` | Local (`~/.gemini/config/skills/motion-design`) | Calibra curvas de easing e orçamento de movimento | **Aplicada** |
+| `deployments-cicd` | Plugin Vercel (`vercel-plugin`) | Orienta preparo para Vercel | **Aplicada** |
+| `mobbin` (`best-practices`, `search`) | Plugin Mobbin | Indisponível sem plano pago no MCP | **Limitação documentada** |
 
 ---
 
-## 4. Decisões de arquitetura e tema
+## 4. Decisões de arquitetura, tema e 3D
 
-1. **Tema inicial:** o tema claro é o padrão na primeira visita, ignorando `prefers-color-scheme: dark` inicialmente conforme requisito explícito do projeto ("tema claro como padrão e oferecer tema escuro opcional"), mas respeitando e persistindo qualquer alternância manual do usuário em `localStorage` (`rg-theme`).
-2. **Dados demonstrativos centralizados:** toda a base de produtos, categorias, projetos e dados confirmados da empresa fica isolada em `data/` com tipagem estrita em `lib/types.ts` e selos visuais claros para conteúdo ilustrativo.
-3. **Sem inventar envio de formulário:** `/contato` valida localmente e encaminha o texto formatado para o WhatsApp confirmado `(12) 99149-6060`. Como não há e-mail confirmado no site oficial, `mailto:` não é simulado com endereço fictício.
-4. **Roteamento estático (SSG):** todas as páginas (`/`, `/catalogo`, `/catalogo/[slug]`, `/projetos`, `/sobre`, `/contato`) são geradas estaticamente no build para resposta rápida em CDN na Vercel.
-5. **Fontes auto-hospedadas via `next/font/local`:** os arquivos variáveis `.woff2` (`latin` e `latin-ext`) de `Vollkorn` e `Figtree` (licença OFL-1.1 via Fontsource) ficam em `app/fonts/`, eliminando requisições externas durante o build (que falhariam sob proxy TLS corporativo) mantendo preload e `display: swap`.
+1. **Tema inicial:** claro por padrão na primeira visita, com alternância manual persistida em `localStorage` (`rg-theme`) sem flash inicial (`ThemeScript.tsx`).
+2. **Hero full-width com Particle Disintegration:** substitui fotos e botões decorativos por uma composição floral em `<canvas>` (4 espécies diferentes alternadas por visita via `localStorage`) onde apenas a área sob o cursor/toque se desfaz em pétalas.
+3. **Modelos 3D em vaso único:** substituídos os conjuntos multi-clones anteriores por `potted_plant_01`, `potted_plant_02` e `potted_plant_04` (Poly Haven CC0), otimizados via `@gltf-transform/cli` com texturas WebP e `--compress false` (sem Meshopt, evitando necessidade de decoder externo) sobre palco estúdio botânico no `Model3D`.
+4. **Fontes auto-hospedadas (`next/font/local`):** `Vollkorn` e `Figtree` (`OFL-1.1`) em `app/fonts/*.woff2`, eliminando requisições externas durante o build.
+5. **Mapa no fim da página:** `<iframe>` do Google Maps com `loading="lazy"` apontando para o endereço confirmado na SP-123, sem chaves de API no frontend.

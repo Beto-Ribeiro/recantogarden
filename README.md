@@ -91,7 +91,8 @@ Gere também uma imagem de pôster leve em `public/posters/` e associe no campo 
 
 - **100% frontend:** sem banco de dados, autenticação, carrinho, checkout ou painel administrativo.
 - **Formulário de contato:** realiza validação local e monta a mensagem pronta para continuar pelo WhatsApp oficial `(12) 99149-6060`.
-- **Visualização 3D:** demonstrativa em três espécies (`anturio-vermelho`, `calathea-orbifolia` e `pachira-monguba`), com representação ilustrativa e sem modo AR.
+- **Visualização 3D:** demonstrativa em três composições em vaso único (`geranio-vaso-barro`, `singonio-vaso-barro` e `haworthia-vaso-ceramica`), com representação ilustrativa e sem modo AR.
+- **Mapa:** embed público do Google Maps carregado via `<iframe>` na página inicial e em `/contato`.
 
 ---
 

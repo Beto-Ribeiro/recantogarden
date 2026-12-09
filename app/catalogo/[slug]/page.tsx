@@ -48,7 +48,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const category = categoryMap.get(product.category);
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <article className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12 lg:px-8">
       <nav aria-label="Caminho de navegação" className="mb-5 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -120,7 +120,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 href={waLink(waProductMessage(product.name))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[var(--radius-chip)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-92 sm:flex-none"
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-accent-ink transition-opacity hover:opacity-92 sm:flex-none"
               >
                 <Icon name="whatsapp" size={17} />
                 <span>Consultar no WhatsApp</span>

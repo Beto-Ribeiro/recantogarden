@@ -17,7 +17,7 @@ export default function SobrePage() {
   const { confirmed } = company;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+    <section className="mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-14 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="space-y-4 lg:col-span-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-green">

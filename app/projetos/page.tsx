@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ProjetosPage() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-12 lg:px-8">
         <div className="max-w-2xl">
           <div className="flex flex-wrap items-center gap-2.5">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted">
